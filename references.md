@@ -1,0 +1,22 @@
+# References
+
+<!--toc:start-->
+- [References](#references)
+  - [General Information](#general-information)
+  - [Frontend](#frontend)
+    - [User Interface](#user-interface)
+<!--toc:end-->
+
+## General Information
+
+- [Hack The Track presented by Toyota GR](https://hackthetrack.devpost.com/)
+- [Hack The Track Dataset](https://trddev.com/hackathon-2025/)
+
+## Frontend
+
+### User Interface
+
+- [Racedata.ai](https://www.racedata.ai/)
+- [BYB Tech Releases Telemetry V3 Data Acquisition System](https://www.pinkbike.com/news/byb-telemetry-v3-the-next-evolution-in-data-acquisition.html)
+- [Capsule Surveillance](https://capsuletech.com/capsule-surveillance)
+- [Delta Data - Game Changer](https://coachdaveacademy.com/announcements/delta-data-telemetry-tool/)
