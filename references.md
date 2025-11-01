@@ -5,6 +5,7 @@
   - [General Information](#general-information)
   - [Frontend](#frontend)
     - [User Interface](#user-interface)
+  - [Hackathon Presentation](#hackathon-presentation)
 <!--toc:end-->
 
 ## General Information
@@ -20,3 +21,7 @@
 - [BYB Tech Releases Telemetry V3 Data Acquisition System](https://www.pinkbike.com/news/byb-telemetry-v3-the-next-evolution-in-data-acquisition.html)
 - [Capsule Surveillance](https://capsuletech.com/capsule-surveillance)
 - [Delta Data - Game Changer](https://coachdaveacademy.com/announcements/delta-data-telemetry-tool/)
+
+## Hackathon Presentation
+
+- [Gitlogz](https://youtu.be/RJ0T8xSqDl4)
