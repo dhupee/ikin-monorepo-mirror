@@ -25,3 +25,5 @@
 ## Hackathon Presentation
 
 - [Gitlogz](https://youtu.be/RJ0T8xSqDl4)
+- [IC-Easy](https://devpost.com/software/ic-easy)
+- [TL Digital Waste Monitoring Network](https://devpost.com/software/tl-digital-waste-monitoring-network#updates)
