@@ -4,6 +4,7 @@
 - [References](#references)
   - [General Information](#general-information)
   - [Frontend](#frontend)
+  - [Backend](#backend)
     - [User Interface](#user-interface)
   - [Hackathon Presentation](#hackathon-presentation)
 <!--toc:end-->
@@ -14,6 +15,10 @@
 - [Hack The Track Dataset](https://trddev.com/hackathon-2025/)
 
 ## Frontend
+
+## Backend
+
+- [Python/Numpy/Scipy - Converting String to Mathematical Function](https://saturncloud.io/blog/pythonnumpyscipy-converting-string-to-mathematical-function/)
 
 ### User Interface
 
