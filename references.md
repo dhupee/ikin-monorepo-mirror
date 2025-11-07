@@ -4,6 +4,7 @@
 - [References](#references)
   - [General Information](#general-information)
   - [Frontend](#frontend)
+  - [Backend](#backend)
     - [User Interface](#user-interface)
   - [Hackathon Presentation](#hackathon-presentation)
 <!--toc:end-->
@@ -15,6 +16,10 @@
 
 ## Frontend
 
+## Backend
+
+- [Python/Numpy/Scipy - Converting String to Mathematical Function](https://saturncloud.io/blog/pythonnumpyscipy-converting-string-to-mathematical-function/)
+
 ### User Interface
 
 - [Racedata.ai](https://www.racedata.ai/)
@@ -25,3 +30,5 @@
 ## Hackathon Presentation
 
 - [Gitlogz](https://youtu.be/RJ0T8xSqDl4)
+- [IC-Easy](https://devpost.com/software/ic-easy)
+- [TL Digital Waste Monitoring Network](https://devpost.com/software/tl-digital-waste-monitoring-network#updates)
