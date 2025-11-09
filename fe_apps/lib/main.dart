@@ -57,7 +57,11 @@ class Home extends StatelessWidget {
                     Container(
                       alignment: Alignment.center,
                       // width: 20,
-                      color: Colors.red,
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        border: Border.all(color: Colors.white, width: 2),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
 
                       // child: Text(i.toString()),
                       child: Column(
