@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class Home extends StatelessWidget {
   const Home({super.key});
@@ -43,8 +44,8 @@ class Home extends StatelessWidget {
                       // child: Text(i.toString()),
                       child: Column(
                         children: [
-                          Text(i.toString()),
-                          Text('another text'),
+                          Text('Project $i'),
+                          Text('Last edited: DD/MM/YYYY'),
                           Container(
                             decoration: BoxDecoration(
                               color: Colors.green,
@@ -53,7 +54,16 @@ class Home extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               spacing: 5,
-                              children: [Text('Rename'), Text('Delete')],
+                              children: [
+                                OutlinedButton(
+                                  onPressed: null,
+                                  child: Text('Rename'),
+                                ),
+                                OutlinedButton(
+                                  onPressed: null,
+                                  child: Text('Delete'),
+                                ),
+                              ],
                             ),
                           ),
                         ],
@@ -68,7 +78,10 @@ class Home extends StatelessWidget {
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: Colors.deepPurple,
         focusColor: Colors.red,
-        label: Text('Create New Project'),
+        label: Row(
+          spacing: 5,
+          children: [Icon(FontAwesomeIcons.plus), Text('Create New Project')],
+        ),
         onPressed: () {
           // TODO: extract this widget
           showDialog(
