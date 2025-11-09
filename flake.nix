@@ -71,6 +71,16 @@
             ];
             shellHook = paths + impure_hook;
           };
+
+          # Just...bruno
+          bruno = pkgs.mkShell {
+            buildInputs = with pkgs; [
+              bruno
+            ];
+            shellHook = ''
+              echo "Bruno development shell initialized"
+            '';
+          };
         };
       }
     );
