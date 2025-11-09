@@ -23,18 +23,18 @@ class Home extends StatelessWidget {
           ),
           Expanded(
             child: Container(
-              padding: const EdgeInsets.all(20),
+              // padding: const EdgeInsets.all(20),
               color: Colors.yellow,
               alignment: Alignment.center,
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 spacing: 5,
                 children: [
                   for (var i in text)
                     //TODO: Extract widget from here
                     Container(
-                      alignment: Alignment.center,
-                      // width: 20,
+                      alignment: Alignment.centerLeft,
+                      width: 275,
                       decoration: BoxDecoration(
                         color: Colors.red,
                         border: Border.all(color: Colors.white, width: 2),
@@ -43,9 +43,15 @@ class Home extends StatelessWidget {
 
                       // child: Text(i.toString()),
                       child: Column(
+                        spacing: 20,
                         children: [
-                          Text('Project $i'),
-                          Text('Last edited: DD/MM/YYYY'),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Project $i'),
+                              Text('Last edited: DD/MM/YYYY'),
+                            ],
+                          ),
                           Container(
                             decoration: BoxDecoration(
                               color: Colors.green,
@@ -53,7 +59,7 @@ class Home extends StatelessWidget {
                             ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
-                              spacing: 5,
+                              spacing: 30,
                               children: [
                                 OutlinedButton(
                                   onPressed: null,
@@ -79,7 +85,7 @@ class Home extends StatelessWidget {
         backgroundColor: Colors.deepPurple,
         focusColor: Colors.red,
         label: Row(
-          spacing: 5,
+          spacing: 7.5,
           children: [Icon(FontAwesomeIcons.plus), Text('Create New Project')],
         ),
         onPressed: () {
