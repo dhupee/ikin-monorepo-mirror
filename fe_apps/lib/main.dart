@@ -50,14 +50,23 @@ class Home extends StatelessWidget {
               color: Colors.yellow,
               alignment: Alignment.center,
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 5,
                 children: [
                   for (var i in text)
                     Container(
                       alignment: Alignment.center,
-                      width: 20,
+                      // width: 20,
                       color: Colors.red,
-                      child: Text(i.toString()),
+
                       // child: Text(i.toString()),
+                      child: Column(
+                        children: [
+                          Text(i.toString()),
+                          Text('another text'),
+                          Text('and another text'),
+                        ],
+                      ),
                     ),
                 ],
               ),
