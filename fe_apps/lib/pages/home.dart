@@ -29,53 +29,7 @@ class Home extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 spacing: 5,
-                children: [
-                  for (var i in text)
-                    //TODO: Extract widget from here
-                    Container(
-                      alignment: Alignment.centerLeft,
-                      width: 275,
-                      decoration: BoxDecoration(
-                        color: Colors.red,
-                        border: Border.all(color: Colors.white, width: 2),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-
-                      // child: Text(i.toString()),
-                      child: Column(
-                        spacing: 20,
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('Project $i'),
-                              Text('Last edited: DD/MM/YYYY'),
-                            ],
-                          ),
-                          Container(
-                            decoration: BoxDecoration(
-                              color: Colors.green,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              spacing: 30,
-                              children: [
-                                OutlinedButton(
-                                  onPressed: null,
-                                  child: Text('Rename'),
-                                ),
-                                OutlinedButton(
-                                  onPressed: null,
-                                  child: Text('Delete'),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
+                children: [for (var i in text) ProjectCard(i: i)],
               ),
             ),
           ),
@@ -108,6 +62,58 @@ class Home extends StatelessWidget {
             },
           );
         },
+      ),
+    );
+  }
+}
+
+class ProjectCard extends StatelessWidget {
+  const ProjectCard({super.key, required this.i});
+
+  final int i;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      alignment: Alignment.centerLeft,
+      width: 275,
+      decoration: BoxDecoration(
+        color: Colors.red,
+        border: Border.all(color: Colors.white, width: 2),
+        borderRadius: BorderRadius.circular(10),
+      ),
+
+      // child: Text(i.toString()),
+      child: Column(
+        spacing: 20,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [Text('Project $i'), Text('Last edited: DD/MM/YYYY')],
+          ),
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.green,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 30,
+              children: [
+                OutlinedButton(
+                  style: ButtonStyle(),
+                  onPressed: () {},
+                  child: Text('Rename'),
+                ),
+                OutlinedButton(
+                  style: ButtonStyle(),
+                  onPressed: () {},
+                  child: Text('Delete'),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
