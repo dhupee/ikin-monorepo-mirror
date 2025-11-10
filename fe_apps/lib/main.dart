@@ -1,5 +1,6 @@
 // Pages
 import 'package:fe_apps/pages/home.dart';
+import 'package:fe_apps/pages/dashboard.dart';
 
 import 'package:flutter/material.dart';
 
@@ -22,7 +23,7 @@ class MyApp extends StatelessWidget {
       home: const Home(),
 
       // NOTE: don't delete this, useful to testing different pages
-      // home: const Home(),
+      // home: const Dashboard(),
     );
   }
 }
