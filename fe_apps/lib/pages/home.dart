@@ -23,13 +23,25 @@ class Home extends StatelessWidget {
           ),
           Expanded(
             child: Container(
-              // padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(40),
               color: Colors.yellow,
               alignment: Alignment.center,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                spacing: 5,
-                children: [for (var i in text) ProjectCard(i: i)],
+              // child: Column(
+              //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              //   spacing: 5,
+              //   children: [for (var i in text) ProjectCard(i: i)],
+              // ),
+              child: GridView.builder(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2, // Columns
+                  crossAxisSpacing: 25,
+                  mainAxisSpacing: 25,
+                  childAspectRatio: 1.0,
+                ),
+                itemCount: text.length,
+                itemBuilder: (context, index) {
+                  return ProjectCard(i: text.elementAt(index));
+                },
               ),
             ),
           ),
@@ -68,15 +80,23 @@ class Home extends StatelessWidget {
 }
 
 class ProjectCard extends StatelessWidget {
-  const ProjectCard({super.key, required this.i});
+  const ProjectCard({
+    super.key,
+    required this.i,
+    this.cardWidth,
+    this.cardHeight,
+  });
 
   final int i;
+  final double? cardWidth;
+  final double? cardHeight;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       alignment: Alignment.centerLeft,
-      width: 275,
+      width: cardWidth,
+      height: cardHeight,
       decoration: BoxDecoration(
         color: Colors.red,
         border: Border.all(color: Colors.white, width: 2),
