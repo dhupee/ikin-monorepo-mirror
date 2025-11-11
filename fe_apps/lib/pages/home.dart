@@ -18,13 +18,13 @@ class Home extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(screenHeight * 0.1 / 2),
             width: double.infinity,
-            color: Colors.red,
+            color: Theme.of(context).colorScheme.surface,
             child: Center(child: Text('Logo')),
           ),
           Expanded(
             child: Container(
               padding: const EdgeInsets.all(40),
-              color: Colors.yellow,
+              color: Theme.of(context).colorScheme.surfaceBright,
               alignment: Alignment.center,
               // child: Column(
               //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -48,8 +48,7 @@ class Home extends StatelessWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: Colors.deepPurple,
-        focusColor: Colors.red,
+        backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
         label: Row(
           spacing: 7.5,
           children: [Icon(FontAwesomeIcons.plus), Text('Create New Project')],
@@ -79,6 +78,7 @@ class Home extends StatelessWidget {
   }
 }
 
+// TODO: Move this project somewhere else
 class ProjectCard extends StatelessWidget {
   const ProjectCard({
     super.key,
@@ -98,8 +98,11 @@ class ProjectCard extends StatelessWidget {
       width: cardWidth,
       height: cardHeight,
       decoration: BoxDecoration(
-        color: Colors.red,
-        border: Border.all(color: Colors.white, width: 2),
+        color: Theme.of(context).colorScheme.primaryContainer,
+        border: Border.all(
+          color: Theme.of(context).colorScheme.primary,
+          width: 2,
+        ),
         borderRadius: BorderRadius.circular(10),
       ),
 
@@ -109,11 +112,17 @@ class ProjectCard extends StatelessWidget {
         children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [Text('Project $i'), Text('Last edited: DD/MM/YYYY')],
+            children: [
+              Text(style: Theme.of(context).textTheme.labelLarge, 'Project $i'),
+              Text(
+                style: Theme.of(context).textTheme.labelSmall,
+                'Last edited: DD/MM/YYYY',
+              ),
+            ],
           ),
           Container(
             decoration: BoxDecoration(
-              color: Colors.green,
+              color: Theme.of(context).colorScheme.primaryContainer,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Row(
