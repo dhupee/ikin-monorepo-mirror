@@ -1,5 +1,5 @@
 {
-  description = "Flakes for app development, Hack the Track";
+  description = "Flakes for Ikin Monorepo";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
