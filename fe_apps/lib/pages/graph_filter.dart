@@ -72,12 +72,27 @@ class GraphBox extends StatefulWidget {
 }
 
 class _GraphBoxState extends State<GraphBox> {
+  var isChecked = false;
+
   @override
   Widget build(BuildContext context) {
+    var dataName = 'Graph Filter';
     return Container(
       color: Colors.brown,
       padding: EdgeInsets.all(5),
-      child: Row(children: [Text('Graph Filter')]),
+      child: Row(
+        children: [
+          Checkbox(
+            value: isChecked,
+            onChanged: (value) {
+              setState(() {
+                isChecked = value!;
+              });
+            },
+          ),
+          Text(dataName),
+        ],
+      ),
     );
   }
 }
