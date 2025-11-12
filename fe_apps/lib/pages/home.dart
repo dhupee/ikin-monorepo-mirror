@@ -9,7 +9,7 @@ class Home extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
 
-    List<int> text = [1, 2, 3, 4];
+    List<int> text = [1, 2, 3, 4, 5, 6, 7];
 
     return Scaffold(
       // appBar: AppBar(backgroundColor: Colors.deepPurple),
@@ -26,13 +26,17 @@ class Home extends StatelessWidget {
               padding: const EdgeInsets.all(40),
               color: Theme.of(context).colorScheme.surfaceBright,
               alignment: Alignment.center,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                spacing: 5,
-                children: [
-                  for (var i in text)
-                    ProjectCard(i: i, cardWidth: 275, cardHeight: 100),
-                ],
+              child: SingleChildScrollView(
+                // NOTE: This issue can be solved with little bit of math and
+                // row of column stuff, but its hackathon, no one has that time
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  spacing: 20,
+                  children: [
+                    for (var i in text)
+                      ProjectCard(i: i, cardWidth: 275, cardHeight: 100),
+                  ],
+                ),
               ),
               // child: GridView.builder(
               //   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
