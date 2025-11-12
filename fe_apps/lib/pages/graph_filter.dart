@@ -55,19 +55,29 @@ class GraphFilter extends StatelessWidget {
           ),
           Container(
             color: Colors.green,
-            child: Column(
-              children: [
-                Text('Graph Filter'),
-                Text('Graph Filter'),
-                Text('Graph Filter'),
-                Text('Graph Filter'),
-                Text('Graph Filter'),
-                Text('Graph Filter'),
-              ],
-            ),
+            padding: EdgeInsets.all(10),
+            child: Column(children: [GraphBox()]),
           ),
         ],
       ),
+    );
+  }
+}
+
+class GraphBox extends StatefulWidget {
+  const GraphBox({super.key});
+
+  @override
+  State<GraphBox> createState() => _GraphBoxState();
+}
+
+class _GraphBoxState extends State<GraphBox> {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: Colors.brown,
+      padding: EdgeInsets.all(5),
+      child: Row(children: [Text('Graph Filter')]),
     );
   }
 }
