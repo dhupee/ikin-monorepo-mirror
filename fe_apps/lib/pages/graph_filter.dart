@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class GraphFilter extends StatelessWidget {
   const GraphFilter({super.key});
@@ -9,8 +10,44 @@ class GraphFilter extends StatelessWidget {
       body: Column(
         children: [
           Container(
-            color: Colors.red,
-            child: Center(child: Text('Info')),
+            color: Theme.of(context).colorScheme.surfaceBright,
+            padding: const EdgeInsets.symmetric(vertical: 15),
+            child: Row(
+              // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 15),
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    spacing: 8,
+                    children: [
+                      OutlinedButton(
+                        // TODO: go to home
+                        onPressed: () {},
+                        child: Icon(FontAwesomeIcons.arrowLeft),
+                      ),
+                      Text(
+                        'Graph Filter',
+                        style: Theme.of(context).textTheme.headlineSmall,
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 15),
+                  alignment: Alignment.centerRight,
+                  child: OutlinedButton(
+                    // TODO: Apply the graph that we need to be served
+                    onPressed: () {},
+                    child: Text(
+                      'Apply',
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
           Container(
             color: Colors.green,
