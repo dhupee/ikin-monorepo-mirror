@@ -41,8 +41,13 @@ class GraphFilter extends StatelessWidget {
                     // TODO: Apply the graph that we need to be served
                     onPressed: () {},
                     child: Text(
-                      'Apply',
-                      style: Theme.of(context).textTheme.labelLarge,
+                      'APPLY',
+                      style: TextStyle(
+                        fontStyle: Theme.of(
+                          context,
+                        ).textTheme.labelLarge!.fontStyle,
+                        fontSize: 16,
+                      ),
                     ),
                   ),
                 ),
