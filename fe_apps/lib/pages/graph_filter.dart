@@ -56,7 +56,13 @@ class GraphFilter extends StatelessWidget {
           Container(
             color: Theme.of(context).colorScheme.surface,
             padding: EdgeInsets.all(10),
-            child: Column(children: [GraphBox()]),
+            child: Column(
+              spacing: 5,
+              children: [
+                GraphBox(dataName: 'Graph Filter 1', isChecked: false),
+                GraphBox(dataName: 'Graph Filter 2', isChecked: true),
+              ],
+            ),
           ),
         ],
       ),
@@ -64,36 +70,50 @@ class GraphFilter extends StatelessWidget {
   }
 }
 
+// TODO: put the widget in seperate file
 class GraphBox extends StatefulWidget {
-  const GraphBox({super.key});
+  const GraphBox({super.key, required this.dataName, required this.isChecked});
+
+  final String dataName;
+  final bool isChecked;
 
   @override
   State<GraphBox> createState() => _GraphBoxState();
 }
 
 class _GraphBoxState extends State<GraphBox> {
-  var dataName = 'Graph Filter';
-  var isChecked = false;
+  // internal variables, some sort of placeholder value
+  var _internalDataName = 'Data';
+  var _internaIsChecked = false;
+
+  // override by calling parent call params
+  @override
+  void initState() {
+    super.initState();
+    _internalDataName = widget.dataName;
+    _internaIsChecked = widget.isChecked;
+  }
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surfaceBright,
+        borderRadius: BorderRadius.circular(5),
       ),
       padding: EdgeInsets.all(5),
       child: Row(
         children: [
           Checkbox(
-            value: isChecked,
+            value: _internaIsChecked,
             onChanged: (value) {
               setState(() {
-                isChecked = value!;
+                _internaIsChecked = value!;
               });
             },
           ),
           Text(
-            dataName,
+            _internalDataName,
             style: TextStyle(
               fontStyle: Theme.of(context).textTheme.bodySmall!.fontStyle,
               fontSize: 16,
