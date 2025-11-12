@@ -13,7 +13,6 @@ class GraphFilter extends StatelessWidget {
             color: Theme.of(context).colorScheme.surfaceBright,
             padding: const EdgeInsets.symmetric(vertical: 15),
             child: Row(
-              // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
@@ -56,7 +55,16 @@ class GraphFilter extends StatelessWidget {
           ),
           Container(
             color: Colors.green,
-            child: Center(child: Text('Data List')),
+            child: Column(
+              children: [
+                Text('Graph Filter'),
+                Text('Graph Filter'),
+                Text('Graph Filter'),
+                Text('Graph Filter'),
+                Text('Graph Filter'),
+                Text('Graph Filter'),
+              ],
+            ),
           ),
         ],
       ),
