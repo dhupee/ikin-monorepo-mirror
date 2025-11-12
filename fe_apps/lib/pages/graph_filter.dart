@@ -54,7 +54,7 @@ class GraphFilter extends StatelessWidget {
             ),
           ),
           Container(
-            color: Colors.green,
+            color: Theme.of(context).colorScheme.surface,
             padding: EdgeInsets.all(10),
             child: Column(children: [GraphBox()]),
           ),
@@ -72,13 +72,15 @@ class GraphBox extends StatefulWidget {
 }
 
 class _GraphBoxState extends State<GraphBox> {
+  var dataName = 'Graph Filter';
   var isChecked = false;
 
   @override
   Widget build(BuildContext context) {
-    var dataName = 'Graph Filter';
     return Container(
-      color: Colors.brown,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceBright,
+      ),
       padding: EdgeInsets.all(5),
       child: Row(
         children: [
@@ -90,7 +92,13 @@ class _GraphBoxState extends State<GraphBox> {
               });
             },
           ),
-          Text(dataName),
+          Text(
+            dataName,
+            style: TextStyle(
+              fontStyle: Theme.of(context).textTheme.bodySmall!.fontStyle,
+              fontSize: 16,
+            ),
+          ),
         ],
       ),
     );
