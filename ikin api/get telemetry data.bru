@@ -1,0 +1,23 @@
+meta {
+  name: get telemetry data
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://0.0.0.0:8000/api/v1/telemetry/car_data/
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "id_document" : "ccabdeb9-9935-4a69-9218-ba3aff5e72ab",
+      "id_veh"    : "GR86-015-31"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
