@@ -1,4 +1,5 @@
 // Pages
+import 'package:fe_apps/pages/graph_filter.dart';
 import 'package:fe_apps/pages/home.dart';
 import 'package:fe_apps/pages/dashboard.dart';
 
@@ -30,10 +31,10 @@ class MyApp extends StatelessWidget {
       title: 'Ikin App',
       theme: brightness == Brightness.light ? theme.light() : theme.dark(),
       debugShowCheckedModeBanner: true,
-      home: const Home(),
+      // home: const Home(),
 
       // NOTE: don't delete this, useful to testing different pages
-      // home: const Dashboard(),
+      home: const GraphFilter(),
     );
   }
 }
