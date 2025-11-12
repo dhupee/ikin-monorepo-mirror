@@ -26,23 +26,26 @@ class Home extends StatelessWidget {
               padding: const EdgeInsets.all(40),
               color: Theme.of(context).colorScheme.surfaceBright,
               alignment: Alignment.center,
-              // child: Column(
-              //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              //   spacing: 5,
-              //   children: [for (var i in text) ProjectCard(i: i)],
-              // ),
-              child: GridView.builder(
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2, // Columns
-                  crossAxisSpacing: 25,
-                  mainAxisSpacing: 25,
-                  childAspectRatio: 1.0,
-                ),
-                itemCount: text.length,
-                itemBuilder: (context, index) {
-                  return ProjectCard(i: text.elementAt(index));
-                },
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                spacing: 5,
+                children: [
+                  for (var i in text)
+                    ProjectCard(i: i, cardWidth: 275, cardHeight: 100),
+                ],
               ),
+              // child: GridView.builder(
+              //   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              //     crossAxisCount: 2, // Columns
+              //     crossAxisSpacing: 25,
+              //     mainAxisSpacing: 25,
+              //     childAspectRatio: 1.0,
+              //   ),
+              //   itemCount: text.length,
+              //   itemBuilder: (context, index) {
+              //     return ProjectCard(i: text.elementAt(index));
+              //   },
+              // ),
             ),
           ),
         ],
@@ -78,7 +81,8 @@ class Home extends StatelessWidget {
   }
 }
 
-// TODO: Move this project somewhere else
+// TODO: Move this project somewhere else,
+// and switch to stateful once it connect to backend
 class ProjectCard extends StatelessWidget {
   const ProjectCard({
     super.key,
