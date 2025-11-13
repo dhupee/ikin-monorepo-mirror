@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from route.test_route import test
 from route.need_route import need
-from route.serve_route import serve
+# from route.serve_route import serve
 import uvicorn
 app = FastAPI(
     title="HTH Apps API",
@@ -14,7 +14,7 @@ app = FastAPI(
 
 app.include_router(test)
 app.include_router(need)
-app.include_router(serve)
+# app.include_router(serve)
 
 
 if __name__ == "__main__":
