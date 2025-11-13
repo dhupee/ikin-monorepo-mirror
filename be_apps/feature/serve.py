@@ -30,9 +30,20 @@ def get_veh_id(doc_id):
     rows = db.execute(statement).scalars().all()
     return succes_response(message='ok', data=rows)
 
-# def get_tele_data(doc_id, veh_id):
-#     statement = select(RaceTelematry.timestamp,
-#                        RaceTelematry.speed,
-#                        RaceTelematry.gear,
-#                        RaceTelematry.nmot
-#                        RaceTelematry.ath)
+def get_tele_data(doc_id, veh_id):
+    statement = select(RaceTelematry.timestamp,
+                       RaceTelematry.speed,
+                       RaceTelematry.gear,
+                       RaceTelematry.nmot,
+                       RaceTelematry.pbrake_f,
+                       RaceTelematry.pbrake_r,
+                       RaceTelematry.aps,
+                       RaceTelematry.accy_can,
+                       RaceTelematry.lap,
+                       RaceTelematry.VBOX_Lat_Min,
+                       RaceTelematry.VBOX_Long_Minutes).where(RaceTelematry.vehicle_id == veh_id, RaceTelematry.id_name_file == doc_id)
+    row = db.execute(statement).mappings().all()
+    data = [dict(row) for row in row]
+    return succes_response(message='ok', data=data)
+
+
