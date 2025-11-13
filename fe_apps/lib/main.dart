@@ -2,6 +2,7 @@
 import 'package:fe_apps/pages/graph_filter.dart';
 import 'package:fe_apps/pages/home.dart';
 import 'package:fe_apps/pages/dashboard.dart';
+import 'package:fe_apps/pages/math.dart';
 
 // Theming
 import 'util.dart';
@@ -34,7 +35,7 @@ class MyApp extends StatelessWidget {
       // home: const Home(),
 
       // NOTE: don't delete this, useful to testing different pages
-      home: const GraphFilter(),
+      home: const Math(),
     );
   }
 }
