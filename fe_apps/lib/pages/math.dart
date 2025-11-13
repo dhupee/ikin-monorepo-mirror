@@ -75,10 +75,19 @@ class Math extends StatelessWidget {
           ),
           // TODO: Extract, convert to stateful widget
           Container(
-            color: Colors.red,
             width: double.infinity,
             padding: EdgeInsets.all(5),
-            child: Column(children: [MathPair(), MathPair(), MathPair()]),
+            child: Column(
+              children: [
+                MathPair(
+                  mathPairName: 'Math name',
+                  isUsed: true,
+                  xValue: 'X',
+                  yValue: 'Y',
+                  equationString: 'x + y',
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -86,15 +95,83 @@ class Math extends StatelessWidget {
   }
 }
 
-class MathPair extends StatelessWidget {
-  const MathPair({super.key});
+class MathPair extends StatefulWidget {
+  const MathPair({
+    super.key,
+    required this.mathPairName,
+    required this.isUsed,
+    required this.xValue,
+    required this.yValue,
+    required this.equationString,
+  });
+
+  final String mathPairName;
+  final bool isUsed;
+  final String xValue;
+  final String yValue;
+  final String equationString;
+
+  @override
+  State<MathPair> createState() => _MathPairState();
+}
+
+class _MathPairState extends State<MathPair> {
+  String _mathPairName = 'Math name';
+  bool _isUsed = false;
+  String _xValue = 'x value';
+  String _yValue = 'y value';
+  String _equationString = 'x + y';
+
+  @override
+  void initState() {
+    super.initState();
+    _mathPairName = widget.mathPairName;
+    _isUsed = widget.isUsed;
+    _xValue = widget.xValue;
+    _yValue = widget.yValue;
+    _equationString = widget.equationString;
+  }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(10),
+      padding: EdgeInsets.all(5),
       color: Colors.green,
-      child: Text('hello world'),
+      child: Column(
+        children: [
+          Container(
+            color: Colors.blue,
+            child: Row(
+              children: [
+                Checkbox(
+                  value: _isUsed,
+                  onChanged: (value) {
+                    setState(() {
+                      _isUsed = value!;
+                    });
+                  },
+                ),
+                Text(
+                  _mathPairName,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                Spacer(),
+                ElevatedButton(
+                  // TODO: open dialog to rename _mathPairName
+                  onPressed: () {},
+                  child: Icon(FontAwesomeIcons.pencil, size: 14),
+                ),
+              ],
+            ),
+          ),
+          // TODO: this one needs actual data fetching
+          Container(
+            color: Colors.red,
+            child: Row(children: [Text('x'), Spacer(), Text('y')]),
+          ),
+          Text('equation'),
+        ],
+      ),
     );
   }
 }
