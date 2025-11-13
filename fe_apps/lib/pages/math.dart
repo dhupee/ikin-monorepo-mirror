@@ -75,12 +75,26 @@ class Math extends StatelessWidget {
           ),
           // TODO: Extract, convert to stateful widget
           Container(
-            padding: EdgeInsets.all(10),
-            color: Colors.green,
-            child: Text('hello world'),
+            color: Colors.red,
+            width: double.infinity,
+            padding: EdgeInsets.all(5),
+            child: Column(children: [MathPair(), MathPair(), MathPair()]),
           ),
         ],
       ),
+    );
+  }
+}
+
+class MathPair extends StatelessWidget {
+  const MathPair({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(10),
+      color: Colors.green,
+      child: Text('hello world'),
     );
   }
 }
