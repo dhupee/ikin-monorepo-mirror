@@ -72,6 +72,51 @@
             shellHook = paths + impure_hook;
           };
 
+          backend = pkgs.mkShell {
+            buildInputs =
+              (
+                with pkgs; [
+                  python311
+                ]
+              )
+              ++ (
+                with pkgs.python311Packages; [
+                  fastapi
+                  pandas
+                  uvicorn
+                  psycopg2-binary
+                  sqlalchemy
+                  python-dotenv
+                  python-multipart
+                ]
+              );
+            shellHook = impure_hook;
+          };
+
+          postgres = pkgs.mkShell {
+            buildInputs = with pkgs; [
+              postgresql
+            ];
+            shellHook = ''
+              export PGHOST=$HOME/postgres_dev
+              export PGDATA=$PGHOST/data
+              export PGDATABASE=postgres
+              export PGLOG=$PGHOST/postgres.log
+
+              mkdir -p $PGHOST
+
+              if [ ! -d "$PGDATA" ]; then
+                initdb --auth=trust --no-locale --encoding=UTF8
+              fi
+
+              if ! pg_ctl status > /dev/null; then
+                pg_ctl start -l "$PGLOG" -o "--unix_socket_directories='$PGHOST'"
+              fi
+
+              echo "PostgreSQL is running. Connect with: psql"
+            '';
+          };
+
           # Just...bruno
           bruno = pkgs.mkShell {
             buildInputs = with pkgs; [
