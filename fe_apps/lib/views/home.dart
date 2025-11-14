@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import 'package:fe_apps/viewModels/project_viewmodel.dart';
+
 class Home extends StatelessWidget {
   const Home({super.key});
 
@@ -8,8 +10,6 @@ class Home extends StatelessWidget {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
-
-    List<int> text = [1, 2, 3, 4, 5, 6, 7];
 
     return Scaffold(
       // appBar: AppBar(backgroundColor: Colors.deepPurple),
@@ -26,30 +26,7 @@ class Home extends StatelessWidget {
               padding: const EdgeInsets.all(40),
               color: Theme.of(context).colorScheme.surfaceBright,
               alignment: Alignment.center,
-              child: SingleChildScrollView(
-                // NOTE: This issue can be solved with little bit of math and
-                // row of column stuff, but its hackathon, no one has that time
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  spacing: 20,
-                  children: [
-                    for (var i in text)
-                      ProjectCard(i: i, cardWidth: 275, cardHeight: 100),
-                  ],
-                ),
-              ),
-              // child: GridView.builder(
-              //   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              //     crossAxisCount: 2, // Columns
-              //     crossAxisSpacing: 25,
-              //     mainAxisSpacing: 25,
-              //     childAspectRatio: 1.0,
-              //   ),
-              //   itemCount: text.length,
-              //   itemBuilder: (context, index) {
-              //     return ProjectCard(i: text.elementAt(index));
-              //   },
-              // ),
+              child: ProjectList(),
             ),
           ),
         ],
@@ -61,17 +38,17 @@ class Home extends StatelessWidget {
           children: [Icon(FontAwesomeIcons.plus), Text('Create New Project')],
         ),
         onPressed: () {
-          // TODO: extract this widget
+          // TODO: add CreateProject function
+
           showDialog(
             context: context,
             builder: (BuildContext context) {
               return AlertDialog(
-                title: const Text('Floating Action Button Pressed!'),
-                content: const Text('You tapped the floating action button.'),
+                title: const Text('New Project Created!'),
                 actions: <Widget>[
                   TextButton(
                     onPressed: () {
-                      Navigator.of(context).pop(); // Dismiss the dialog
+                      Navigator.of(context).pop();
                     },
                     child: const Text('OK'),
                   ),
@@ -81,6 +58,45 @@ class Home extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class ProjectList extends StatefulWidget {
+  const ProjectList({super.key});
+
+  @override
+  State<ProjectList> createState() => _ProjectListState();
+}
+
+class _ProjectListState extends State<ProjectList> {
+  late final ProjectViewmodel _viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    _viewModel = ProjectViewmodel();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: _viewModel,
+      builder: (context, child) {
+        // List<int> text = [1, 2, 3, 4, 5, 6, 7];
+
+        final projectList = _viewModel.getProjectList();
+
+        return SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              for (var project in projectList!)
+                ProjectCard(i: project[0], cardWidth: 275, cardHeight: 100),
+            ],
+          ),
+        );
+      },
     );
   }
 }

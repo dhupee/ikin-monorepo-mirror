@@ -1,16 +1,15 @@
 // Pages
-import 'package:fe_apps/pages/graph_filter.dart';
-import 'package:fe_apps/pages/home.dart';
-import 'package:fe_apps/pages/dashboard.dart';
-import 'package:fe_apps/pages/math.dart';
+import 'package:fe_apps/views/home.dart';
 
 // Theming
 import 'util.dart';
 import 'theme.dart';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-void main() {
+Future<void> main() async {
+  await dotenv.load(fileName: '.env');
   runApp(const MyApp());
 }
 
@@ -32,10 +31,10 @@ class MyApp extends StatelessWidget {
       title: 'Ikin App',
       theme: brightness == Brightness.light ? theme.light() : theme.dark(),
       debugShowCheckedModeBanner: true,
-      // home: const Home(),
+      home: const Home(),
 
       // NOTE: don't delete this, useful to testing different pages
-      home: const Math(),
+      // home: const Math(),
     );
   }
 }
