@@ -1,11 +1,11 @@
 meta {
-  name: create/save  project
+  name: create-and-save-project
   type: http
-  seq: 4
+  seq: 3
 }
 
 post {
-  url: http://0.0.0.0:8000/api/v1/need/save_project
+  url: {{URL}}/api/v1/need/save_project
   body: json
   auth: inherit
 }

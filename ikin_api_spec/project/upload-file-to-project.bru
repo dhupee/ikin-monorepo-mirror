@@ -1,11 +1,11 @@
 meta {
-  name: upload file project
+  name: upload-file-to-project
   type: http
-  seq: 6
+  seq: 3
 }
 
 post {
-  url: http://0.0.0.0:8000/api/v1/need/upload
+  url: {{URL}}/api/v1/need/upload
   body: multipartForm
   auth: inherit
 }

@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "name": "ikin api",
+  "name": "ikin-api-spec",
   "type": "collection",
   "ignore": [
     "node_modules",

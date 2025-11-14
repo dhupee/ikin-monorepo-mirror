@@ -1,11 +1,11 @@
 meta {
-  name: get list project
+  name: get-project-list
   type: http
   seq: 1
 }
 
 get {
-  url: http://0.0.0.0:8000/api/v1/telemetry/docs
+  url: {{URL}}/api/v1/telemetry/docs
   body: none
   auth: inherit
 }
