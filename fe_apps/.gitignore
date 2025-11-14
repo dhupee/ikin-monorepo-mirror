@@ -47,5 +47,8 @@ app.*.map.json
 # FVM Version Cache
 .fvm/
 
+# Sensitive files
+.env
+
 # Junk files
 flutter_*.png
