@@ -1,5 +1,5 @@
 // Pages
-import 'package:fe_apps/src/views/home.dart';
+import 'package:fe_apps/features/project/view.dart';
 
 // Theming
 import 'util.dart';
@@ -31,7 +31,7 @@ class MyApp extends StatelessWidget {
       title: 'Ikin App',
       theme: brightness == Brightness.light ? theme.light() : theme.dark(),
       debugShowCheckedModeBanner: true,
-      home: const Home(),
+      home: const Project(),
 
       // NOTE: don't delete this, useful to testing different pages
       // home: const Math(),

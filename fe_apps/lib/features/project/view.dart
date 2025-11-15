@@ -3,16 +3,16 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import 'package:fe_apps/src/viewModels/project_viewmodel.dart';
+import 'package:fe_apps/features/project/view_model.dart';
 
-class Home extends StatefulWidget {
-  const Home({super.key});
+class Project extends StatefulWidget {
+  const Project({super.key});
 
   @override
-  State<Home> createState() => _HomeState();
+  State<Project> createState() => _ProjectState();
 }
 
-class _HomeState extends State<Home> {
+class _ProjectState extends State<Project> {
   late final ProjectViewmodel _viewModel;
 
   @override

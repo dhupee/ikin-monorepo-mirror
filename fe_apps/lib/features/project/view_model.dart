@@ -1,4 +1,4 @@
-import 'package:fe_apps/src/features/project/repository.dart';
+import 'package:fe_apps/features/project/repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -36,4 +36,3 @@ class ProjectViewmodel extends ChangeNotifier {
     getProjectList();
   }
 }
-
