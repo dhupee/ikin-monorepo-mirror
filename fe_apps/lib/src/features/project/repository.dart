@@ -1,28 +1,37 @@
-// import 'package:flutter/material.dart';
-import 'package:fe_apps/src/features/project/mock_service.dart';
 import 'package:logger/logger.dart';
-// import 'package:fe_apps/features/project/services.dart';
+import 'package:flutter/services.dart' show rootBundle;
+import 'dart:convert';
 
 class ProjectRepository {
   Future<List> getProjectList(bool debug) async {
-    bool debug0 = debug;
-
     var logger = Logger();
 
-    if (debug0 == true) {
-      var jsonFilePath = '../../../assets/mock_data/project_list.json';
+    var filePath = 'assets/mock_data/project_list_1.json';
 
-      var filePath = jsonFilePath;
-      final projects = await loadProjectsFromFile(filePath);
+    if (debug) {
+      try {
+        // Use rootBundle for assets
+        final String jsonString = await rootBundle.loadString(filePath);
 
-      for (var project in projects) {
-        logger.d('ID: ${project[0]}, Name: ${project[1]}');
+        final jsonData = json.decode(jsonString) as Map<String, dynamic>;
+        final dataList = jsonData['data'] as List;
+
+        List<List<dynamic>> projects = dataList.map<List<dynamic>>((item) {
+          return [item['id'] as String, item['project_name'] as String];
+        }).toList();
+
+        for (var project in projects) {
+          logger.d('ID: ${project[0]}, Name: ${project[1]}');
+        }
+
+        return projects;
+      } catch (e) {
+        logger.d('Error loading JSON: $e');
+        return [];
       }
-
-      return projects;
     } else {
-      // Return empty list when not in debug mode
       return [];
     }
   }
 }
+

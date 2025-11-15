@@ -1,10 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import 'package:fe_apps/src/viewModels/project_viewmodel.dart';
 
-class Home extends StatelessWidget {
+class Home extends StatefulWidget {
   const Home({super.key});
+
+  @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  late final ProjectViewmodel _viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    _viewModel = ProjectViewmodel();
+    _viewModel.getProjectList(); // Load data when widget initializes
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -13,51 +29,74 @@ class Home extends StatelessWidget {
 
     return Scaffold(
       // appBar: AppBar(backgroundColor: Colors.deepPurple),
-      body: Column(
-        children: [
-          Container(
-            padding: EdgeInsets.all(screenHeight * 0.1 / 2),
-            width: double.infinity,
-            color: Theme.of(context).colorScheme.surface,
-            child: Center(child: Text('Logo')),
-          ),
-          Expanded(
-            child: Container(
-              padding: const EdgeInsets.all(40),
-              color: Theme.of(context).colorScheme.surfaceBright,
-              alignment: Alignment.center,
-              child: ProjectList(),
-            ),
-          ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
-        label: Row(
-          spacing: 7.5,
-          children: [Icon(FontAwesomeIcons.plus), Text('Create New Project')],
-        ),
-        onPressed: () {
-          // TODO: add CreateProject function
-
-          showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return AlertDialog(
-                title: const Text('New Project Created!'),
-                actions: <Widget>[
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                    child: const Text('OK'),
-                  ),
-                ],
-              );
-            },
+      body: ListenableBuilder(
+        listenable: _viewModel,
+        builder: (context, child) {
+          return Column(
+            children: [
+              Container(
+                padding: EdgeInsets.all(screenHeight * 0.1 / 2),
+                width: double.infinity,
+                color: Theme.of(context).colorScheme.surface,
+                child: Center(child: Text('Logo')),
+              ),
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.all(40),
+                  color: Theme.of(context).colorScheme.surfaceBright,
+                  alignment: Alignment.center,
+                  child: ProjectList(),
+                ),
+              ),
+            ],
           );
         },
       ),
+      floatingActionButton: SpeedDial(
+        animatedIcon: AnimatedIcons.menu_close,
+        animatedIconTheme: IconThemeData(size: 22.0),
+        children: [
+          SpeedDialChild(
+            child: Icon(Icons.add),
+            backgroundColor: Colors.blue,
+            label: 'New Project',
+            onTap: () => () {},
+          ),
+          SpeedDialChild(
+            child: Icon(Icons.refresh),
+            backgroundColor: Colors.green,
+            label: 'Refresh',
+            onTap: () => _viewModel.refreshProjects(),
+          ),
+        ],
+      ),
+      // floatingActionButton: FloatingActionButton.extended(
+      //   backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
+      //   label: Row(
+      //     spacing: 7.5,
+      //     children: [Icon(FontAwesomeIcons.plus), Text('Create New Project')],
+      //   ),
+      //   onPressed: () {
+      //     // TODO: add CreateProject function
+      //
+      //     showDialog(
+      //       context: context,
+      //       builder: (BuildContext context) {
+      //         return AlertDialog(
+      //           title: const Text('New Project Created!'),
+      //           actions: <Widget>[
+      //             TextButton(
+      //               onPressed: () {
+      //                 Navigator.of(context).pop();
+      //               },
+      //               child: const Text('OK'),
+      //             ),
+      //           ],
+      //         );
+      //       },
+      //     );
+      //   },
+      // ),
     );
   }
 }
@@ -102,10 +141,12 @@ class _ProjectListState extends State<ProjectList> {
 
         return SingleChildScrollView(
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            spacing: 20,
             children: [
               for (var project in projectList)
-                ProjectCard(i: project[0], cardWidth: 275, cardHeight: 100),
+                ProjectCard(
+                  projectTitle: project[1], // Project Title
+                ),
             ],
           ),
         );
@@ -117,16 +158,12 @@ class _ProjectListState extends State<ProjectList> {
 // TODO: Move this project somewhere else,
 // and switch to stateful once it connect to backend
 class ProjectCard extends StatelessWidget {
-  const ProjectCard({
-    super.key,
-    required this.i,
-    this.cardWidth,
-    this.cardHeight,
-  });
+  const ProjectCard({super.key, required this.projectTitle});
 
-  final int i;
-  final double? cardWidth;
-  final double? cardHeight;
+  final String projectTitle;
+
+  final double cardWidth = 275;
+  final double cardHeight = 100;
 
   @override
   Widget build(BuildContext context) {
@@ -150,7 +187,10 @@ class ProjectCard extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(style: Theme.of(context).textTheme.labelLarge, 'Project $i'),
+              Text(
+                style: Theme.of(context).textTheme.labelLarge,
+                'Project $projectTitle',
+              ),
               Text(
                 style: Theme.of(context).textTheme.labelSmall,
                 'Last edited: DD/MM/YYYY',
