@@ -8,7 +8,7 @@ class Home extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
+    // final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
@@ -76,6 +76,7 @@ class _ProjectListState extends State<ProjectList> {
   void initState() {
     super.initState();
     _viewModel = ProjectViewmodel();
+    _viewModel.getProjectList(); // Load data when widget initializes
   }
 
   @override
@@ -83,16 +84,27 @@ class _ProjectListState extends State<ProjectList> {
     return ListenableBuilder(
       listenable: _viewModel,
       builder: (context, child) {
-        // List<int> text = [1, 2, 3, 4, 5, 6, 7];
+        // Handle loading state
+        if (_viewModel.isLoading) {
+          return Center(child: CircularProgressIndicator());
+        }
 
-        final projectList = _viewModel.getProjectList();
+        // Handle error state
+        if (_viewModel.error != null) {
+          return Center(child: Text('Error: ${_viewModel.error}'));
+        }
+
+        // Handle empty or null list
+        final projectList = _viewModel.projectList;
+        if (projectList == null || projectList.isEmpty) {
+          return Center(child: Text('No projects found'));
+        }
 
         return SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            // children: [Text('Projects')],
             children: [
-              for (var project in projectList!)
+              for (var project in projectList)
                 ProjectCard(i: project[0], cardWidth: 275, cardHeight: 100),
             ],
           ),

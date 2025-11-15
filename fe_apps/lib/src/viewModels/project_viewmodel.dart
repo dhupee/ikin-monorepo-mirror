@@ -5,33 +5,32 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 class ProjectViewmodel extends ChangeNotifier {
   final apiUrl = dotenv.env['API_URL'];
 
-  Future<List>? projectList;
+  List<dynamic>? _projectList; // Store the actual list data
   bool _isLoading = false;
   String? _error;
 
   bool get isLoading => _isLoading;
   String? get error => _error;
+  List<dynamic>? get projectList => _projectList; // Getter for the list
 
-  List? getProjectList() {
+  Future<void> getProjectList() async {
+    // Change to async and return Future<void>
     _isLoading = true;
     _error = null;
     notifyListeners();
 
     var debugStatus = true;
 
-    projectList = ProjectRepository()
-        .getProjectList(debugStatus)
-        .then((list) {
-          _isLoading = false;
-          notifyListeners();
-          return list;
-        })
-        .catchError((error) {
-          _isLoading = false;
-          _error = error.toString();
-          notifyListeners();
-          return [];
-        });
+    try {
+      _projectList = await ProjectRepository().getProjectList(debugStatus);
+    } catch (error) {
+      _isLoading = false;
+      _error = error.toString();
+      _projectList = null;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
   }
 
   void refreshProjects() {
