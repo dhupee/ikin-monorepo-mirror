@@ -25,14 +25,14 @@ dependencies:
 
   # Dart packages
   http: ^1.6.0
+  logger: ^2.6.2
 
   # Flutter packages
   font_awesome_flutter: ^10.12.0 # https://fontawesome.com
   shared_preferences: ^2.5.3
   google_fonts: ^6.3.2
   flutter_dotenv: ^6.0.0
-
-  logger: ^2.6.2
+  flutter_speed_dial: ^7.0.0
 
 dev_dependencies:
   flutter_test:
@@ -61,3 +61,4 @@ flutter:
 
     # json test file
     - ./assets/mock_data/project_list.json
+    - ./assets/mock_data/project_list_1.json
