@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import 'package:fe_apps/viewModels/project_viewmodel.dart';
+import 'package:fe_apps/src/viewModels/project_viewmodel.dart';
 
 class Home extends StatelessWidget {
   const Home({super.key});
@@ -90,6 +90,7 @@ class _ProjectListState extends State<ProjectList> {
         return SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            // children: [Text('Projects')],
             children: [
               for (var project in projectList!)
                 ProjectCard(i: project[0], cardWidth: 275, cardHeight: 100),

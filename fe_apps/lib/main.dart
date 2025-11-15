@@ -1,5 +1,5 @@
 // Pages
-import 'package:fe_apps/views/home.dart';
+import 'package:fe_apps/src/views/home.dart';
 
 // Theming
 import 'util.dart';

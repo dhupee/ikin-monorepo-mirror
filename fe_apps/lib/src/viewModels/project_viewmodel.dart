@@ -1,9 +1,10 @@
-import 'package:fe_apps/features/project/repository.dart';
+import 'package:fe_apps/src/features/project/repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class ProjectViewmodel extends ChangeNotifier {
   final apiUrl = dotenv.env['API_URL'];
+
   Future<List>? projectList;
   bool _isLoading = false;
   String? _error;
@@ -31,7 +32,6 @@ class ProjectViewmodel extends ChangeNotifier {
           notifyListeners();
           return [];
         });
-    return null;
   }
 
   void refreshProjects() {
