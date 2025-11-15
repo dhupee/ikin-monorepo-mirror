@@ -13,7 +13,6 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  // late because only stated later
   late final ProjectViewmodel _viewModel;
 
   @override
@@ -46,6 +45,7 @@ class _HomeState extends State<Home> {
                   padding: const EdgeInsets.all(40),
                   color: Theme.of(context).colorScheme.surfaceBright,
                   alignment: Alignment.center,
+                  // Pass the ViewModel to ProjectList
                   child: ProjectList(viewModel: _viewModel),
                 ),
               ),
@@ -71,6 +71,33 @@ class _HomeState extends State<Home> {
           ),
         ],
       ),
+      // floatingActionButton: FloatingActionButton.extended(
+      //   backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
+      //   label: Row(
+      //     spacing: 7.5,
+      //     children: [Icon(FontAwesomeIcons.plus), Text('Create New Project')],
+      //   ),
+      //   onPressed: () {
+      //     // TODO: add CreateProject function
+      //
+      //     showDialog(
+      //       context: context,
+      //       builder: (BuildContext context) {
+      //         return AlertDialog(
+      //           title: const Text('New Project Created!'),
+      //           actions: <Widget>[
+      //             TextButton(
+      //               onPressed: () {
+      //                 Navigator.of(context).pop();
+      //               },
+      //               child: const Text('OK'),
+      //             ),
+      //           ],
+      //         );
+      //       },
+      //     );
+      //   },
+      // ),
     );
   }
 }
@@ -130,6 +157,8 @@ class _ProjectListState extends State<ProjectList> {
   }
 }
 
+// TODO: Move this project somewhere else,
+// and switch to stateful once it connect to backend
 class ProjectCard extends StatelessWidget {
   const ProjectCard({super.key, required this.projectTitle});
 
@@ -152,20 +181,25 @@ class ProjectCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(10),
       ),
+
+      // child: Text(i.toString()),
       child: Column(
         spacing: 20,
         children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                style: Theme.of(context).textTheme.labelLarge,
-                'Project $projectTitle',
+              Container(
+                padding: EdgeInsets.all(5),
+                child: Text(
+                  style: Theme.of(context).textTheme.labelLarge,
+                  projectTitle,
+                ),
               ),
-              Text(
-                style: Theme.of(context).textTheme.labelSmall,
-                'Last edited: DD/MM/YYYY',
-              ),
+              // Text(
+              //   style: Theme.of(context).textTheme.labelSmall,
+              //   'Last edited: DD/MM/YYYY',
+              // ),
             ],
           ),
           Container(
