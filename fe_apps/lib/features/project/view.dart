@@ -1,9 +1,7 @@
+import 'package:fe_apps/features/project/view_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-
-import 'package:fe_apps/features/project/view_model.dart';
 
 class Project extends StatefulWidget {
   const Project({super.key});

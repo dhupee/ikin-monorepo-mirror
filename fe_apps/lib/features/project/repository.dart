@@ -1,10 +1,10 @@
-import 'package:logger/logger.dart';
-import 'package:flutter/services.dart' show rootBundle;
 import 'dart:convert';
 import 'dart:math';
-import 'package:http/http.dart' as http;
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:http/http.dart' as http;
+import 'package:logger/logger.dart';
 
 class ProjectRepository {
   final Random _random = Random();
