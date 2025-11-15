@@ -60,5 +60,7 @@ flutter:
     - .env
 
     # json test file
-    - ./assets/mock_data/project_list.json
-    - ./assets/mock_data/project_list_1.json
+    - assets/mock_data/project_list_1.json
+    - assets/mock_data/project_list_2.json
+    - assets/mock_data/project_list_3.json
+    - assets/mock_data/project_list_4.json
