@@ -13,6 +13,7 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  // late because only stated later
   late final ProjectViewmodel _viewModel;
 
   @override
@@ -45,7 +46,7 @@ class _HomeState extends State<Home> {
                   padding: const EdgeInsets.all(40),
                   color: Theme.of(context).colorScheme.surfaceBright,
                   alignment: Alignment.center,
-                  child: ProjectList(),
+                  child: ProjectList(viewModel: _viewModel),
                 ),
               ),
             ],
@@ -70,71 +71,45 @@ class _HomeState extends State<Home> {
           ),
         ],
       ),
-      // floatingActionButton: FloatingActionButton.extended(
-      //   backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
-      //   label: Row(
-      //     spacing: 7.5,
-      //     children: [Icon(FontAwesomeIcons.plus), Text('Create New Project')],
-      //   ),
-      //   onPressed: () {
-      //     // TODO: add CreateProject function
-      //
-      //     showDialog(
-      //       context: context,
-      //       builder: (BuildContext context) {
-      //         return AlertDialog(
-      //           title: const Text('New Project Created!'),
-      //           actions: <Widget>[
-      //             TextButton(
-      //               onPressed: () {
-      //                 Navigator.of(context).pop();
-      //               },
-      //               child: const Text('OK'),
-      //             ),
-      //           ],
-      //         );
-      //       },
-      //     );
-      //   },
-      // ),
     );
   }
 }
 
+// Update ProjectList to accept ViewModel from parent
 class ProjectList extends StatefulWidget {
-  const ProjectList({super.key});
+  final ProjectViewmodel viewModel;
+
+  const ProjectList({super.key, required this.viewModel});
 
   @override
   State<ProjectList> createState() => _ProjectListState();
 }
 
 class _ProjectListState extends State<ProjectList> {
-  late final ProjectViewmodel _viewModel;
-
   @override
   void initState() {
     super.initState();
-    _viewModel = ProjectViewmodel();
-    _viewModel.getProjectList(); // Load data when widget initializes
+    // Use the ViewModel passed from parent, don't create a new one
+    widget.viewModel.getProjectList();
   }
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: _viewModel,
+      listenable: widget.viewModel, // Use the ViewModel from parent
       builder: (context, child) {
         // Handle loading state
-        if (_viewModel.isLoading) {
+        if (widget.viewModel.isLoading) {
           return Center(child: CircularProgressIndicator());
         }
 
         // Handle error state
-        if (_viewModel.error != null) {
-          return Center(child: Text('Error: ${_viewModel.error}'));
+        if (widget.viewModel.error != null) {
+          return Center(child: Text('Error: ${widget.viewModel.error}'));
         }
 
         // Handle empty or null list
-        final projectList = _viewModel.projectList;
+        final projectList = widget.viewModel.projectList;
         if (projectList == null || projectList.isEmpty) {
           return Center(child: Text('No projects found'));
         }
@@ -155,8 +130,6 @@ class _ProjectListState extends State<ProjectList> {
   }
 }
 
-// TODO: Move this project somewhere else,
-// and switch to stateful once it connect to backend
 class ProjectCard extends StatelessWidget {
   const ProjectCard({super.key, required this.projectTitle});
 
@@ -179,8 +152,6 @@ class ProjectCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(10),
       ),
-
-      // child: Text(i.toString()),
       child: Column(
         spacing: 20,
         children: [
@@ -224,3 +195,4 @@ class ProjectCard extends StatelessWidget {
     );
   }
 }
+
