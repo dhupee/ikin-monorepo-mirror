@@ -58,46 +58,36 @@ class _HomeState extends State<Home> {
         animatedIconTheme: IconThemeData(size: 22.0),
         children: [
           SpeedDialChild(
-            child: Icon(Icons.add),
+            child: Icon(FontAwesomeIcons.plus),
             backgroundColor: Colors.blue,
             label: 'New Project',
-            onTap: () => () {},
+            onTap: () {
+              showDialog(
+                context: context,
+                builder: (BuildContext context) {
+                  return AlertDialog(
+                    title: const Text('New Project Created!'),
+                    actions: <Widget>[
+                      TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                        child: const Text('OK'),
+                      ),
+                    ],
+                  );
+                },
+              );
+            },
           ),
           SpeedDialChild(
-            child: Icon(Icons.refresh),
+            child: Icon(FontAwesomeIcons.arrowRotateRight),
             backgroundColor: Colors.green,
             label: 'Refresh',
             onTap: () => _viewModel.refreshProjects(),
           ),
         ],
       ),
-      // floatingActionButton: FloatingActionButton.extended(
-      //   backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
-      //   label: Row(
-      //     spacing: 7.5,
-      //     children: [Icon(FontAwesomeIcons.plus), Text('Create New Project')],
-      //   ),
-      //   onPressed: () {
-      //     // TODO: add CreateProject function
-      //
-      //     showDialog(
-      //       context: context,
-      //       builder: (BuildContext context) {
-      //         return AlertDialog(
-      //           title: const Text('New Project Created!'),
-      //           actions: <Widget>[
-      //             TextButton(
-      //               onPressed: () {
-      //                 Navigator.of(context).pop();
-      //               },
-      //               child: const Text('OK'),
-      //             ),
-      //           ],
-      //         );
-      //       },
-      //     );
-      //   },
-      // ),
     );
   }
 }
@@ -229,4 +219,3 @@ class ProjectCard extends StatelessWidget {
     );
   }
 }
-
