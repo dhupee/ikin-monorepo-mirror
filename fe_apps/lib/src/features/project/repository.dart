@@ -18,20 +18,10 @@ class ProjectRepository {
         logger.d('Loading mock data from: $filePath');
 
         // Use rootBundle for assets
-        final String jsonString = await rootBundle.loadString(filePath);
-
-        final jsonData = json.decode(jsonString) as Map<String, dynamic>;
-        final dataList = jsonData['data'] as List;
-
-        List<List<dynamic>> projects = dataList.map<List<dynamic>>((item) {
-          return [item['id'] as String, item['project_name'] as String];
-        }).toList();
-
-        for (var project in projects) {
-          logger.d('ID: ${project[0]}, Name: ${project[1]}');
-        }
+        List<List<dynamic>> projects = await parseJson(filePath, logger);
 
         logger.d('Loaded ${projects.length} projects from $filePath');
+
         return projects;
       } catch (e) {
         logger.d('Error loading JSON: $e');
@@ -42,5 +32,21 @@ class ProjectRepository {
       // return _loadProductionData();
       return [];
     }
+  }
+
+  Future<List<List<dynamic>>> parseJson(String jsonFile, Logger logger) async {
+    final String jsonString = await rootBundle.loadString(jsonFile);
+
+    final jsonData = json.decode(jsonString) as Map<String, dynamic>;
+    final dataList = jsonData['data'] as List;
+
+    List<List<dynamic>> projects = dataList.map<List<dynamic>>((item) {
+      return [item['id'] as String, item['project_name'] as String];
+    }).toList();
+
+    for (var project in projects) {
+      logger.d('ID: ${project[0]}, Name: ${project[1]}');
+    }
+    return projects;
   }
 }
