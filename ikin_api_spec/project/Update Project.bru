@@ -1,0 +1,24 @@
+meta {
+  name: Update Project
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{URL}}/api/v1/need/update_project
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "id" : "e37b75a6-ce1d-4f60-b7fe-087f3fc3de9f",
+    "new_name" : "Utah Race",
+    "circuit" : "UTAH"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
