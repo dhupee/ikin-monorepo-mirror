@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "message": "ok",
+  "data": [
+    {
+      "id": "1",
+      "project_name": "Project 1",
+      "circuit": "circuit-1",
+      "note": "Note 1",
+      "created_at": "2025-11-14T04:16:55.478510+00:00"
+    },
+    {
+      "id": "2", 
+      "project_name": "Project 2",
+      "circuit": "circuit-2",
+      "note": "Note 2",
+      "created_at": "2025-11-14T04:16:55.478510+00:00"
+    },
+    // Add 8-10 more projects here...
+  ]
+}

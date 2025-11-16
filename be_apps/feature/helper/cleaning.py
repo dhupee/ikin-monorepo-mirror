@@ -5,6 +5,23 @@ def clean_df_tel(df):
         if c in df.columns:
             df = df.drop(columns=c)
 
+    # 1. Tentukan SEMUA kolom yang DIJAMIN harus ada
+    # Kolom Metadata yang diambil dari df
+    meta_cols = ["timestamp", "meta_session", "meta_time", "original_vehicle_id",
+                 "outing", "vehicle_id", "vehicle_number", "lap"]
+    
+    # Kolom Telemetri yang dihasilkan dari pivot
+    telemetry_cols = [
+        "Laptrigger_lapdist_dls", "Steering_Angle", "VBOX_Lat_Min", "VBOX_Long_Minutes", 
+        "accx_can", "accy_can", "aps", "ath", "gear", "nmot", 
+        "pbrake_f", "pbrake_r", "speed"
+        # Perhatikan: Kolom data cuaca (AIR_TEMP, TRACK_TEMP, dll.) tidak termasuk dalam daftar ini
+    ]
+
+    # Gabungkan semua kolom yang diharapkan
+    required_cols = meta_cols + telemetry_cols
+    
+    # 2. Lakukan Pivot
     df_pivot = df.pivot_table(
         index="timestamp",
         columns="telemetry_name",
@@ -12,16 +29,31 @@ def clean_df_tel(df):
         aggfunc="first"
     ).reset_index()
 
-    meta_cols = ["timestamp", "meta_session", "meta_time", "original_vehicle_id",
-                "outing", "vehicle_id", "vehicle_number", "lap"]
-    meta_cols = [c for c in meta_cols if c in df.columns]
-    meta_df = df[meta_cols].drop_duplicates(subset="timestamp")
+    # 3. Gabungkan Metadata
+    # Hanya ambil kolom metadata yang benar-benar ada di input df
+    actual_meta_cols = [c for c in meta_cols if c in df.columns]
+    meta_df = df[actual_meta_cols].drop_duplicates(subset="timestamp")
+    
     final_df = pd.merge(meta_df, df_pivot, on="timestamp", how="left")
     final_df = final_df.sort_values(by="timestamp").reset_index(drop=True)
 
-    # safe operations hanya jika kolom ada
+    # 4. Memastikan Semua Kolom Ada (JAMINAN STRUKTUR) ⬅️ MODIFIKASI INI
+    # Tambahkan kolom yang hilang dan atur ulang urutan kolom.
+    # Kolom yang hilang akan diisi dengan NaN (Null).
+    missing_cols = list(set(required_cols) - set(final_df.columns))
+    for col in missing_cols:
+        final_df[col] = pd.NA # Mengisi dengan NA/NaN
+
+    # Atur ulang kolom sesuai urutan yang diinginkan
+    final_df = final_df.reindex(columns=required_cols)
+
+    # 5. Operasi Pembersihan dan Pengisian Null (Interpolasi/Median)
+    
+    # safe operations (Karena kita sudah menjamin kolom ada, kita bisa menghapus 'if c in final_df.columns' 
+    # untuk kolom telemetri yang dijamin ada, tapi pertahankan untuk keamanan)
+    
     if 'nmot' in final_df.columns:
-        #buat nearest median neighborhood
+        # buat nearest median neighborhood
         final_df['nmot'] = final_df['nmot'].fillna(final_df['nmot'].rolling(window=30, min_periods=1, center=True).median())
     if 'speed' in final_df.columns:
         final_df['speed'] = final_df['speed'].fillna(final_df['speed'].rolling(window=30, min_periods=1, center=True).median())
@@ -30,7 +62,7 @@ def clean_df_tel(df):
             method='linear',
             limit_direction='both'
         )
-        # gunakan include_groups=False untuk menghilangkan future warning; fallback jika tidak tersedia
+        # Bagian ini tetap sama
         try:
             _ = final_df.groupby('lap', include_groups=False).apply(lambda x: x.loc[x['Laptrigger_lapdist_dls'] >= 200].head(1))
         except TypeError:
@@ -47,7 +79,6 @@ def combine_data_tel_weather(df, df2):
         except Exception:
             # jika parsing gagal, buang kolom dan lanjutkan detection
             df2 = df2.drop(columns='TIME_UTC_SECONDS')
-
     # jika belum ada timestamp_dt, coba kolom umum
     if 'timestamp_dt' not in df2.columns:
         candidates = ['TIME_UTC_STR', 'TIME_UTC', 'TIME', 'time', 'timestamp']

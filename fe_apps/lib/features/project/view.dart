@@ -1,0 +1,230 @@
+import 'package:fe_apps/features/project/view_model.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_speed_dial/flutter_speed_dial.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+
+class Project extends StatefulWidget {
+  const Project({super.key});
+
+  @override
+  State<Project> createState() => _ProjectState();
+}
+
+class _ProjectState extends State<Project> {
+  late final ProjectViewmodel _viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    _viewModel = ProjectViewmodel();
+    _viewModel.getProjectList(); // Load data when widget initializes
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+
+    return Scaffold(
+      // appBar: AppBar(backgroundColor: Colors.deepPurple),
+      body: ListenableBuilder(
+        listenable: _viewModel,
+        builder: (context, child) {
+          return Column(
+            children: [
+              Container(
+                padding: EdgeInsets.all(screenHeight * 0.1 / 2),
+                width: double.infinity,
+                color: Theme.of(context).colorScheme.surface,
+                child: Center(child: Text('Logo')),
+              ),
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.all(40),
+                  color: Theme.of(context).colorScheme.surfaceBright,
+                  alignment: Alignment.center,
+                  // Pass the ViewModel to ProjectList
+                  child: ProjectList(viewModel: _viewModel),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+      floatingActionButton: SpeedDial(
+        animatedIcon: AnimatedIcons.menu_close,
+        animatedIconTheme: IconThemeData(size: 22.0),
+        children: [
+          SpeedDialChild(
+            child: Icon(FontAwesomeIcons.plus),
+            backgroundColor: Colors.blue,
+            label: 'New Project',
+            onTap: () {
+              showDialog(
+                context: context,
+                builder: (BuildContext context) {
+                  return AlertDialog(
+                    title: const Text('New Project Created!'),
+                    actions: <Widget>[
+                      TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                        child: const Text('OK'),
+                      ),
+                    ],
+                  );
+                },
+              );
+            },
+          ),
+          SpeedDialChild(
+            child: Icon(FontAwesomeIcons.arrowRotateRight),
+            backgroundColor: Colors.green,
+            label: 'Refresh',
+            onTap: () => _viewModel.refreshProjects(),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// Update ProjectList to accept ViewModel from parent
+class ProjectList extends StatefulWidget {
+  final ProjectViewmodel viewModel;
+
+  const ProjectList({super.key, required this.viewModel});
+
+  @override
+  State<ProjectList> createState() => _ProjectListState();
+}
+
+class _ProjectListState extends State<ProjectList> {
+  @override
+  void initState() {
+    super.initState();
+    // Use the ViewModel passed from parent, don't create a new one
+    widget.viewModel.getProjectList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: widget.viewModel, // Use the ViewModel from parent
+      builder: (context, child) {
+        // Handle loading state
+        if (widget.viewModel.isLoading) {
+          return Center(child: CircularProgressIndicator());
+        }
+
+        // Handle error state
+        if (widget.viewModel.error != null) {
+          return Center(child: Text('Error: ${widget.viewModel.error}'));
+        }
+
+        // Handle empty or null list
+        final projectList = widget.viewModel.projectList;
+        if (projectList == null || projectList.isEmpty) {
+          return Center(child: Text('No projects found'));
+        }
+
+        return SingleChildScrollView(
+          child: Column(
+            spacing: 20,
+            children: [
+              for (var project in projectList)
+                ProjectCard(
+                  projectTitle: project[1], // Project Title
+                  projectCircuit: project[2], // Project Circuit
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+// TODO: Move this project somewhere else,
+// and switch to stateful once it connect to backend
+class ProjectCard extends StatelessWidget {
+  const ProjectCard({
+    super.key,
+    required this.projectTitle,
+    required this.projectCircuit,
+  });
+
+  // required variable
+  final String projectTitle;
+  final String projectCircuit;
+
+  // size
+  final double cardWidth = 275;
+  final double cardHeight = 125;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      alignment: Alignment.centerLeft,
+      width: cardWidth,
+      height: cardHeight,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.primaryContainer,
+        border: Border.all(
+          color: Theme.of(context).colorScheme.primary,
+          width: 2,
+        ),
+        borderRadius: BorderRadius.circular(10),
+      ),
+
+      child: Column(
+        spacing: 20,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: EdgeInsets.all(5),
+                child: Column(
+                  children: [
+                    Text(
+                      style: Theme.of(context).textTheme.labelLarge,
+                      projectTitle,
+                    ),
+                    Text(
+                      style: Theme.of(context).textTheme.labelLarge,
+                      'Circuit: $projectCircuit',
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          Container(
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.primaryContainer,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 30,
+              children: [
+                OutlinedButton(
+                  style: ButtonStyle(),
+                  onPressed: () {},
+                  child: Text('Rename'),
+                ),
+                OutlinedButton(
+                  style: ButtonStyle(),
+                  onPressed: () {},
+                  child: Text('Delete'),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

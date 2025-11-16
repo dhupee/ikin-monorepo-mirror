@@ -1,0 +1,16 @@
+meta {
+  name: get-vehicle-name
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://0.0.0.0:8000/api/v1/telemetry/veh_id_data/e6837ac6-43cd-4d5e-aeab-2741187e8b3b
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

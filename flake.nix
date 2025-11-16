@@ -110,10 +110,12 @@
               fi
 
               if ! pg_ctl status > /dev/null; then
-                pg_ctl start -l "$PGLOG" -o "--unix_socket_directories='$PGHOST'"
+                # Start with both socket and TCP connections
+                pg_ctl start -l "$PGLOG" -o "--unix_socket_directories='$PGHOST' --listen_addresses=localhost"
               fi
 
               echo "PostgreSQL is running. Connect with: psql"
+              echo "For DBeaver, use host: localhost, port: 5432"
             '';
           };
 
