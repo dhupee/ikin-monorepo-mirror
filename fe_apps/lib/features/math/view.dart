@@ -136,11 +136,16 @@ class _MathPairState extends State<MathPair> {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(5),
-      color: Colors.green,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.primaryContainer,
+        borderRadius: BorderRadius.circular(5),
+      ),
       child: Column(
         children: [
           Container(
-            color: Colors.blue,
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.inversePrimary,
+            ),
             child: Row(
               children: [
                 Checkbox(
@@ -164,12 +169,37 @@ class _MathPairState extends State<MathPair> {
               ],
             ),
           ),
+          SizedBox(height: 8),
           // TODO: this one needs actual data fetching
           Container(
-            color: Colors.red,
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.inversePrimary,
+            ),
             child: Row(children: [Text('x'), Spacer(), Text('y')]),
           ),
-          Text('equation'),
+          SizedBox(height: 10),
+          Container(
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.inversePrimary,
+            ),
+            child: Row(
+              spacing: 5,
+              children: [
+                Text('F(x,y) = ', textAlign: TextAlign.center),
+
+                //NOTE: TextFormField has to wrapped in expanded
+                Expanded(
+                  child: TextField(
+                    obscureText: false,
+                    decoration: InputDecoration(
+                      border: OutlineInputBorder(),
+                      labelText: 'enter the equation',
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

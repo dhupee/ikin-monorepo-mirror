@@ -6,6 +6,8 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'theme.dart';
 import 'util.dart';
 
+import 'package:fe_apps/features/math/view.dart';
+
 Future<void> main() async {
   await dotenv.load(fileName: '.env');
   runApp(const MyApp());
@@ -29,10 +31,10 @@ class MyApp extends StatelessWidget {
       title: 'Ikin App',
       theme: brightness == Brightness.light ? theme.light() : theme.dark(),
       debugShowCheckedModeBanner: true,
-      home: const Project(),
+      // home: const Project(),
 
       // NOTE: don't delete this, useful to testing different pages
-      // home: const Math(),
+      home: const Math(),
     );
   }
 }
