@@ -45,7 +45,7 @@ class ProjectViewmodel extends ChangeNotifier {
     getProjectList();
   }
 
-  Future<void> createProject(String projectName, String circuit) async {
+  Future<void> createNewProject(String projectName, String circuit) async {
     _projectCreateSuccess = false;
     _error = null;
 
@@ -59,6 +59,8 @@ class ProjectViewmodel extends ChangeNotifier {
     } finally {
       _projectCreateSuccess = true;
       notifyListeners();
+
+      refreshProjects();
     }
   }
 }
