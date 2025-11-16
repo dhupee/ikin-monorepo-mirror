@@ -193,12 +193,12 @@ class _ProjectListState extends State<ProjectList> {
             children: [
               for (var project in projectList)
                 ProjectCard(
+                  projectId: project[0],
                   projectTitle: project[1], // Project Title
                   projectCircuit: project[2], // Project Circuit
+                  viewModel: widget.viewModel, // Pass viewModel to ProjectCard
                 ),
-              const SizedBox(
-                height: 20,
-              ), // Fixed: replaced 'spacing' with SizedBox
+              const SizedBox(height: 20),
             ],
           ),
         );
@@ -207,22 +207,73 @@ class _ProjectListState extends State<ProjectList> {
   }
 }
 
-// TODO: Move this project somewhere else,
-// and switch to stateful once it connect to backend
 class ProjectCard extends StatelessWidget {
   const ProjectCard({
     super.key,
+    required this.projectId,
     required this.projectTitle,
     required this.projectCircuit,
+    required this.viewModel,
   });
 
   // required variable
+  final String projectId;
   final String projectTitle;
   final String projectCircuit;
+  final ProjectViewmodel viewModel;
 
   // size
   final double cardWidth = 275;
   final double cardHeight = 125;
+
+  // confirmation to delete
+  void _showDeleteConfirmationDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Delete Project'),
+          content: Text(
+            'Are you sure you want to delete "$projectTitle"? This action cannot be undone.',
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); // Close dialog (cancel)
+              },
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red, // Red color for delete action
+              ),
+              onPressed: () {
+                Navigator.of(context).pop(); // Close dialog
+
+                // delete the project
+                viewModel.deleteProject(projectId);
+
+                // Show success message
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('Project "$projectTitle" deleted!'),
+                    backgroundColor: Colors.red,
+                  ),
+                );
+
+                // Refresh the project list
+                viewModel.refreshProjects();
+              },
+              child: const Text(
+                'Delete Project',
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -275,13 +326,16 @@ class ProjectCard extends StatelessWidget {
                   onPressed: () {},
                   child: Text('Rename'),
                 ),
-                const SizedBox(
-                  width: 30,
-                ), // Fixed: replaced 'spacing' with SizedBox
+                const SizedBox(width: 30),
                 OutlinedButton(
                   style: ButtonStyle(),
-                  onPressed: () {},
-                  child: Text('Delete'),
+                  onPressed: () {
+                    _showDeleteConfirmationDialog(context);
+                  },
+                  child: Text(
+                    'Delete',
+                    style: TextStyle(color: Colors.red), // Red text for delete
+                  ),
                 ),
               ],
             ),

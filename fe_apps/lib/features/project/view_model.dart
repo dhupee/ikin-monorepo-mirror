@@ -12,6 +12,9 @@ class ProjectViewmodel extends ChangeNotifier {
   // create new project
   bool _projectCreateSuccess = false;
 
+  // delete project
+  bool _projectDeleteSuccess = false;
+
   // get variable
   String? get error => _error;
 
@@ -19,6 +22,8 @@ class ProjectViewmodel extends ChangeNotifier {
   List<dynamic>? get projectList => _projectList;
 
   bool get projectCreateSuccess => _projectCreateSuccess;
+
+  bool get projectDeleteSuccess => _projectDeleteSuccess;
 
   Future<void> getProjectList() async {
     _projectListIsLoading = true;
@@ -58,6 +63,24 @@ class ProjectViewmodel extends ChangeNotifier {
       _error = error.toString();
     } finally {
       _projectCreateSuccess = true;
+      notifyListeners();
+
+      refreshProjects();
+    }
+  }
+
+  Future<void> deleteProject(String projectId) async {
+    _projectDeleteSuccess = false;
+    _error = null;
+
+    try {
+      _projectCreateSuccess = await ProjectRepository().deleteProject(
+        projectId,
+      );
+    } catch (error) {
+      _error = error.toString();
+    } finally {
+      _projectDeleteSuccess = true;
       notifyListeners();
 
       refreshProjects();

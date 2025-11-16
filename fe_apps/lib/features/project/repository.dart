@@ -130,8 +130,45 @@ class ProjectRepository {
     }
   }
 
-  Future<bool> deleteProject(String projectName) async {
-    return false;
+  Future<bool> deleteProject(String projectId) async {
+    try {
+      String endpoint = 'api/v1/need/delete_project/${projectId}';
+
+      // http delete
+      http.Response res;
+      if (useCors == 'TRUE') {
+        res = await http.delete(Uri.parse(corsProxyUrl + apiUrl + endpoint));
+      } else if (useCors == 'FALSE') {
+        res = await http.delete(Uri.parse(apiUrl + endpoint));
+      } else {
+        throw Exception('USE_CORS is not set in .env file');
+      }
+
+      // gets error if not 200
+      final status = res.statusCode;
+      final String responseBody;
+      if (status != 200) {
+        logger.e('http.get error: statusCode= $status');
+        throw Exception('http.get error: statusCode= $status');
+      } else {
+        logger.d('Loading data from API');
+        responseBody = res.body;
+      }
+
+      // parse response body
+      final success = json.decode(responseBody)['success'];
+      if (success == false) {
+        String message = json.decode(responseBody)['message'];
+        logger.e('Project failed to be deleted');
+        throw Exception(message);
+      } else {
+        logger.d('Project deleted successfully');
+        return true;
+      }
+    } catch (e) {
+      logger.e('Error deleting project: $e');
+      return false;
+    }
   }
 
   // For loading from assets (file paths)
