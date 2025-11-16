@@ -16,13 +16,16 @@ class _ProjectState extends State<Project> {
   @override
   void initState() {
     super.initState();
+
+    // stated only once on the top-most stateful widget
     _viewModel = ProjectViewmodel();
+
+    // run this function at the beginning of widget lifetime
     _viewModel.getProjectList();
   }
 
   @override
   Widget build(BuildContext context) {
-    // final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
@@ -116,7 +119,8 @@ class _ProjectState extends State<Project> {
                             return;
                           }
 
-                          Navigator.of(context).pop(); // Close dialog
+                          // close dialog
+                          Navigator.of(context).pop();
 
                           // Call ViewModel function here
                           _viewModel.createNewProject(projectName, circuit);
