@@ -1,11 +1,11 @@
 meta {
   name: get-telemetry-data
   type: http
-  seq: 2
+  seq: 4
 }
 
 post {
-  url: http://0.0.0.0:8000/api/v1/telemetry/car_data
+  url: {{URL}}/api/v1/telemetry/car_data
   body: json
   auth: inherit
 }
