@@ -106,7 +106,11 @@ class ProjectRepository {
     final dataList = jsonData['data'] as List;
 
     List<List<dynamic>> projects = dataList.map<List<dynamic>>((item) {
-      return [item['id'] as String, item['project_name'] as String];
+      return [
+        item['id'] as String,
+        item['project_name'] as String,
+        item['circuit'] as String,
+      ];
     }).toList();
 
     for (var project in projects) {

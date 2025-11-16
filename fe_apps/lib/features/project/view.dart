@@ -136,6 +136,7 @@ class _ProjectListState extends State<ProjectList> {
               for (var project in projectList)
                 ProjectCard(
                   projectTitle: project[1], // Project Title
+                  projectCircuit: project[2], // Project Circuit
                 ),
             ],
           ),
@@ -148,12 +149,19 @@ class _ProjectListState extends State<ProjectList> {
 // TODO: Move this project somewhere else,
 // and switch to stateful once it connect to backend
 class ProjectCard extends StatelessWidget {
-  const ProjectCard({super.key, required this.projectTitle});
+  const ProjectCard({
+    super.key,
+    required this.projectTitle,
+    required this.projectCircuit,
+  });
 
+  // required variable
   final String projectTitle;
+  final String projectCircuit;
 
+  // size
   final double cardWidth = 275;
-  final double cardHeight = 100;
+  final double cardHeight = 125;
 
   @override
   Widget build(BuildContext context) {
@@ -170,7 +178,6 @@ class ProjectCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
       ),
 
-      // child: Text(i.toString()),
       child: Column(
         spacing: 20,
         children: [
@@ -179,15 +186,19 @@ class ProjectCard extends StatelessWidget {
             children: [
               Container(
                 padding: EdgeInsets.all(5),
-                child: Text(
-                  style: Theme.of(context).textTheme.labelLarge,
-                  projectTitle,
+                child: Column(
+                  children: [
+                    Text(
+                      style: Theme.of(context).textTheme.labelLarge,
+                      projectTitle,
+                    ),
+                    Text(
+                      style: Theme.of(context).textTheme.labelLarge,
+                      'Circuit: $projectCircuit',
+                    ),
+                  ],
                 ),
               ),
-              // Text(
-              //   style: Theme.of(context).textTheme.labelSmall,
-              //   'Last edited: DD/MM/YYYY',
-              // ),
             ],
           ),
           Container(
