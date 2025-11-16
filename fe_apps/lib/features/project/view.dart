@@ -17,7 +17,7 @@ class _ProjectState extends State<Project> {
   void initState() {
     super.initState();
     _viewModel = ProjectViewmodel();
-    _viewModel.getProjectList(); // Load data when widget initializes
+    _viewModel.getProjectList();
   }
 
   @override
@@ -60,17 +60,75 @@ class _ProjectState extends State<Project> {
             backgroundColor: Colors.blue,
             label: 'New Project',
             onTap: () {
+              final TextEditingController projectNameController =
+                  TextEditingController();
+              final TextEditingController circuitController =
+                  TextEditingController();
+
               showDialog(
                 context: context,
                 builder: (BuildContext context) {
                   return AlertDialog(
-                    title: const Text('New Project Created!'),
+                    title: const Text('Create New Project'),
+                    content: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        TextField(
+                          controller: projectNameController,
+                          decoration: const InputDecoration(
+                            hintText: 'Enter project name',
+                            border: OutlineInputBorder(),
+                          ),
+                          autofocus: true,
+                        ),
+                        const SizedBox(height: 10),
+                        TextField(
+                          controller: circuitController,
+                          decoration: const InputDecoration(
+                            hintText: 'Enter circuit', // Fixed hint text
+                            border: OutlineInputBorder(),
+                          ),
+                        ),
+                      ],
+                    ),
                     actions: <Widget>[
                       TextButton(
                         onPressed: () {
                           Navigator.of(context).pop();
                         },
-                        child: const Text('OK'),
+                        child: const Text('Cancel'),
+                      ),
+                      ElevatedButton(
+                        onPressed: () {
+                          final String projectName = projectNameController.text
+                              .trim();
+                          final String circuit = circuitController.text.trim();
+
+                          if (projectName.isEmpty || circuit.isEmpty) {
+                            // Optional: Show error message
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Please enter a project name and the circuit',
+                                ),
+                              ),
+                            );
+                            return;
+                          }
+
+                          Navigator.of(context).pop(); // Close dialog
+
+                          // Call ViewModel function here
+                          _viewModel.createNewProject(projectName, circuit);
+
+                          // Optional: Show success message
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('Project "$projectName" created!'),
+                            ),
+                          );
+                        },
+                        child: const Text('Create'),
                       ),
                     ],
                   );
@@ -114,7 +172,7 @@ class _ProjectListState extends State<ProjectList> {
       listenable: widget.viewModel, // Use the ViewModel from parent
       builder: (context, child) {
         // Handle loading state
-        if (widget.viewModel.isLoading) {
+        if (widget.viewModel.projectListIsLoading) {
           return Center(child: CircularProgressIndicator());
         }
 
@@ -131,13 +189,16 @@ class _ProjectListState extends State<ProjectList> {
 
         return SingleChildScrollView(
           child: Column(
-            spacing: 20,
+            spacing: 15,
             children: [
               for (var project in projectList)
                 ProjectCard(
+                  projectId: project[0],
                   projectTitle: project[1], // Project Title
                   projectCircuit: project[2], // Project Circuit
+                  viewModel: widget.viewModel, // Pass viewModel to ProjectCard
                 ),
+              const SizedBox(height: 20),
             ],
           ),
         );
@@ -146,84 +207,149 @@ class _ProjectListState extends State<ProjectList> {
   }
 }
 
-// TODO: Move this project somewhere else,
-// and switch to stateful once it connect to backend
 class ProjectCard extends StatelessWidget {
   const ProjectCard({
     super.key,
+    required this.projectId,
     required this.projectTitle,
     required this.projectCircuit,
+    required this.viewModel,
   });
 
   // required variable
+  final String projectId;
   final String projectTitle;
   final String projectCircuit;
+  final ProjectViewmodel viewModel;
 
   // size
   final double cardWidth = 275;
   final double cardHeight = 125;
 
+  // confirmation to delete
+  void _showDeleteConfirmationDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Delete Project'),
+          content: Text(
+            'Are you sure you want to delete "$projectTitle"? This action cannot be undone.',
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); // Close dialog (cancel)
+              },
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red, // Red color for delete action
+              ),
+              onPressed: () {
+                Navigator.of(context).pop(); // Close dialog
+
+                // delete the project
+                viewModel.deleteProject(projectId);
+
+                // Show success message
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('Project "$projectTitle" deleted!'),
+                    backgroundColor: Colors.red,
+                  ),
+                );
+
+                // Refresh the project list
+                viewModel.refreshProjects();
+              },
+              child: const Text(
+                'Delete Project',
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      alignment: Alignment.centerLeft,
-      width: cardWidth,
-      height: cardHeight,
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primaryContainer,
-        border: Border.all(
-          color: Theme.of(context).colorScheme.primary,
-          width: 2,
-        ),
-        borderRadius: BorderRadius.circular(10),
-      ),
+    return GestureDetector(
+      onTap: () {
+        // NOTE: placeholder function
 
-      child: Column(
-        spacing: 20,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: EdgeInsets.all(5),
-                child: Column(
-                  children: [
-                    Text(
-                      style: Theme.of(context).textTheme.labelLarge,
-                      projectTitle,
-                    ),
-                    Text(
-                      style: Theme.of(context).textTheme.labelLarge,
-                      'Circuit: $projectCircuit',
-                    ),
-                  ],
-                ),
-              ),
-            ],
+        print('project "$projectTitle" tapped');
+      },
+      child: Container(
+        alignment: Alignment.centerLeft,
+        width: cardWidth,
+        height: cardHeight,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.primaryContainer,
+          border: Border.all(
+            color: Theme.of(context).colorScheme.primary,
+            width: 2,
           ),
-          Container(
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primaryContainer,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              spacing: 30,
+          borderRadius: BorderRadius.circular(10),
+        ),
+
+        child: Column(
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                OutlinedButton(
-                  style: ButtonStyle(),
-                  onPressed: () {},
-                  child: Text('Rename'),
-                ),
-                OutlinedButton(
-                  style: ButtonStyle(),
-                  onPressed: () {},
-                  child: Text('Delete'),
+                Container(
+                  padding: EdgeInsets.symmetric(vertical: 15),
+                  child: Column(
+                    children: [
+                      Text(
+                        style: Theme.of(context).textTheme.labelLarge,
+                        projectTitle,
+                      ),
+                      Text(
+                        style: Theme.of(context).textTheme.labelLarge,
+                        'Circuit: $projectCircuit',
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
-          ),
-        ],
+            SizedBox(height: 10),
+            Container(
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.primaryContainer,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  OutlinedButton(
+                    style: ButtonStyle(),
+                    onPressed: () {},
+                    child: Text('Rename'),
+                  ),
+                  const SizedBox(width: 30),
+                  OutlinedButton(
+                    style: ButtonStyle(),
+                    onPressed: () {
+                      _showDeleteConfirmationDialog(context);
+                    },
+                    child: Text(
+                      'Delete',
+                      style: TextStyle(
+                        color: Colors.red,
+                      ), // Red text for delete
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

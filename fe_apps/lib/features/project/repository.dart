@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_brace_in_string_interps
+
 import 'dart:convert';
 import 'dart:math';
 
@@ -13,9 +15,9 @@ class ProjectRepository {
   final useCors = dotenv.get('USE_CORS');
   final corsProxyUrl = dotenv.get('CORS_PROXY_URL');
 
-  Future<List> getProjectList(bool debug) async {
-    var logger = Logger();
+  var logger = Logger();
 
+  Future<List> getProjectList(bool debug) async {
     if (debug) {
       try {
         // Randomly pick one of the JSON files
@@ -73,6 +75,102 @@ class ProjectRepository {
     }
   }
 
+  Future<bool> createNewProject(String projectName, String circuit) async {
+    try {
+      String endpoint = 'api/v1/need/save_project';
+
+      final headers = {'content-type': 'application/json'};
+
+      final data =
+          // ignore: lines_longer_than_80_chars
+          '{\n  "project_name": "${projectName}",\n  "circuit": "${circuit}",\n  "note": " "\n}';
+
+      // http post
+      http.Response res;
+      if (useCors == 'TRUE') {
+        res = await http.post(
+          Uri.parse(corsProxyUrl + apiUrl + endpoint),
+          headers: headers,
+          body: data,
+        );
+      } else if (useCors == 'FALSE') {
+        res = await http.post(
+          Uri.parse(apiUrl + endpoint),
+          headers: headers,
+          body: data,
+        );
+      } else {
+        throw Exception('USE_CORS is not set in .env file');
+      }
+
+      // gets error if not 200
+      final status = res.statusCode;
+      final String responseBody;
+      if (status != 200) {
+        logger.e('http.get error: statusCode= $status');
+        throw Exception('http.get error: statusCode= $status');
+      } else {
+        logger.d('Loading data from API');
+        responseBody = res.body;
+      }
+
+      // parse response body
+      final success = json.decode(responseBody)['success'];
+      if (success == false) {
+        String message = json.decode(responseBody)['message'];
+        logger.e('Project creation failed');
+        throw Exception(message);
+      } else {
+        logger.d('Project created successfully');
+        return true;
+      }
+    } catch (e) {
+      logger.e('Error creating new project: $e');
+      return false;
+    }
+  }
+
+  Future<bool> deleteProject(String projectId) async {
+    try {
+      String endpoint = 'api/v1/need/delete_project/${projectId}';
+
+      // http delete
+      http.Response res;
+      if (useCors == 'TRUE') {
+        res = await http.delete(Uri.parse(corsProxyUrl + apiUrl + endpoint));
+      } else if (useCors == 'FALSE') {
+        res = await http.delete(Uri.parse(apiUrl + endpoint));
+      } else {
+        throw Exception('USE_CORS is not set in .env file');
+      }
+
+      // gets error if not 200
+      final status = res.statusCode;
+      final String responseBody;
+      if (status != 200) {
+        logger.e('http.get error: statusCode= $status');
+        throw Exception('http.get error: statusCode= $status');
+      } else {
+        logger.d('Loading data from API');
+        responseBody = res.body;
+      }
+
+      // parse response body
+      final success = json.decode(responseBody)['success'];
+      if (success == false) {
+        String message = json.decode(responseBody)['message'];
+        logger.e('Project failed to be deleted');
+        throw Exception(message);
+      } else {
+        logger.d('Project deleted successfully');
+        return true;
+      }
+    } catch (e) {
+      logger.e('Error deleting project: $e');
+      return false;
+    }
+  }
+
   // For loading from assets (file paths)
   Future<List<List<dynamic>>> _parseJsonFromAssets(
     String filePath,
@@ -80,7 +178,7 @@ class ProjectRepository {
   ) async {
     try {
       final String jsonString = await rootBundle.loadString(filePath);
-      return _parseJsonData(jsonString, logger);
+      return _parseProjectListData(jsonString, logger);
     } catch (e) {
       logger.d('Error loading from assets: $e');
       return [];
@@ -93,7 +191,7 @@ class ProjectRepository {
     Logger logger,
   ) async {
     try {
-      return _parseJsonData(jsonString, logger);
+      return _parseProjectListData(jsonString, logger);
     } catch (e) {
       logger.d('Error parsing API response: $e');
       return [];
@@ -101,7 +199,7 @@ class ProjectRepository {
   }
 
   // Common JSON parsing logic
-  List<List<dynamic>> _parseJsonData(String jsonString, Logger logger) {
+  List<List<dynamic>> _parseProjectListData(String jsonString, Logger logger) {
     final jsonData = json.decode(jsonString) as Map<String, dynamic>;
     final dataList = jsonData['data'] as List;
 
