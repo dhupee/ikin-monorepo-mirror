@@ -130,6 +130,10 @@ class ProjectRepository {
     }
   }
 
+  Future<bool> deleteProject(String projectName) async {
+    return false;
+  }
+
   // For loading from assets (file paths)
   Future<List<List<dynamic>>> _parseJsonFromAssets(
     String filePath,
