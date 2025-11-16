@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-class Math extends StatelessWidget {
+class Math extends StatefulWidget {
   const Math({super.key});
 
+  @override
+  State<Math> createState() => _MathState();
+}
+
+class _MathState extends State<Math> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -172,10 +177,37 @@ class _MathPairState extends State<MathPair> {
           SizedBox(height: 8),
           // TODO: this one needs actual data fetching
           Container(
+            padding: EdgeInsets.symmetric(horizontal: 10),
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.inversePrimary,
             ),
-            child: Row(children: [Text('x'), Spacer(), Text('y')]),
+            child: Row(
+              children: [
+                Container(
+                  padding: EdgeInsets.all(5),
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: Theme.of(context).colorScheme.primaryFixedDim,
+                      width: 1.0,
+                      style: BorderStyle.solid,
+                    ),
+                  ),
+                  child: Row(children: [Text('x = '), Text('mathpairlist')]),
+                ),
+                Spacer(),
+                Container(
+                  padding: EdgeInsets.all(5),
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: Theme.of(context).colorScheme.primaryFixedDim,
+                      width: 1.0,
+                      style: BorderStyle.solid,
+                    ),
+                  ),
+                  child: Row(children: [Text('y = '), Text('mathpairlist')]),
+                ),
+              ],
+            ),
           ),
           SizedBox(height: 10),
           Container(
@@ -185,7 +217,19 @@ class _MathPairState extends State<MathPair> {
             child: Row(
               spacing: 5,
               children: [
-                Text('F(x,y) = ', textAlign: TextAlign.center),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 5),
+                  child: Text(
+                    'F(x,y) = ',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontStyle: Theme.of(
+                        context,
+                      ).textTheme.bodySmall!.fontStyle,
+                      fontSize: 18,
+                    ),
+                  ),
+                ),
 
                 //NOTE: TextFormField has to wrapped in expanded
                 Expanded(
