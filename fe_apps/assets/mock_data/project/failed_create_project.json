@@ -1,0 +1,4 @@
+{
+  "success": false,
+  "message": "Error update data: Class 'sqlalchemy.orm.query.Query' is not mapped"
+}
