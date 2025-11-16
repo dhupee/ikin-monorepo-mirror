@@ -277,70 +277,79 @@ class ProjectCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      alignment: Alignment.centerLeft,
-      width: cardWidth,
-      height: cardHeight,
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primaryContainer,
-        border: Border.all(
-          color: Theme.of(context).colorScheme.primary,
-          width: 2,
-        ),
-        borderRadius: BorderRadius.circular(10),
-      ),
+    return GestureDetector(
+      onTap: () {
+        // NOTE: placeholder function
 
-      child: Column(
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: EdgeInsets.symmetric(vertical: 15),
-                child: Column(
-                  children: [
-                    Text(
-                      style: Theme.of(context).textTheme.labelLarge,
-                      projectTitle,
-                    ),
-                    Text(
-                      style: Theme.of(context).textTheme.labelLarge,
-                      'Circuit: $projectCircuit',
-                    ),
-                  ],
-                ),
-              ),
-            ],
+        print('project "$projectTitle" tapped');
+      },
+      child: Container(
+        alignment: Alignment.centerLeft,
+        width: cardWidth,
+        height: cardHeight,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.primaryContainer,
+          border: Border.all(
+            color: Theme.of(context).colorScheme.primary,
+            width: 2,
           ),
-          SizedBox(height: 10),
-          Container(
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primaryContainer,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+          borderRadius: BorderRadius.circular(10),
+        ),
+
+        child: Column(
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                OutlinedButton(
-                  style: ButtonStyle(),
-                  onPressed: () {},
-                  child: Text('Rename'),
-                ),
-                const SizedBox(width: 30),
-                OutlinedButton(
-                  style: ButtonStyle(),
-                  onPressed: () {
-                    _showDeleteConfirmationDialog(context);
-                  },
-                  child: Text(
-                    'Delete',
-                    style: TextStyle(color: Colors.red), // Red text for delete
+                Container(
+                  padding: EdgeInsets.symmetric(vertical: 15),
+                  child: Column(
+                    children: [
+                      Text(
+                        style: Theme.of(context).textTheme.labelLarge,
+                        projectTitle,
+                      ),
+                      Text(
+                        style: Theme.of(context).textTheme.labelLarge,
+                        'Circuit: $projectCircuit',
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
-          ),
-        ],
+            SizedBox(height: 10),
+            Container(
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.primaryContainer,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  OutlinedButton(
+                    style: ButtonStyle(),
+                    onPressed: () {},
+                    child: Text('Rename'),
+                  ),
+                  const SizedBox(width: 30),
+                  OutlinedButton(
+                    style: ButtonStyle(),
+                    onPressed: () {
+                      _showDeleteConfirmationDialog(context);
+                    },
+                    child: Text(
+                      'Delete',
+                      style: TextStyle(
+                        color: Colors.red,
+                      ), // Red text for delete
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
