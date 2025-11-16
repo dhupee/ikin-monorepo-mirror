@@ -245,7 +245,7 @@ class ProjectCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                padding: EdgeInsets.all(5),
+                padding: EdgeInsets.symmetric(vertical: 15),
                 child: Column(
                   children: [
                     Text(
@@ -261,6 +261,7 @@ class ProjectCard extends StatelessWidget {
               ),
             ],
           ),
+          SizedBox(height: 10),
           Container(
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.primaryContainer,
@@ -290,4 +291,3 @@ class ProjectCard extends StatelessWidget {
     );
   }
 }
-
