@@ -16,6 +16,7 @@ class _DashboardState extends State<Dashboard> {
     return Scaffold(
       body: Row(
         children: [
+          // side bar
           Container(
             height: double.infinity,
             width: 200,
@@ -23,6 +24,7 @@ class _DashboardState extends State<Dashboard> {
             color: Colors.deepPurple,
             child: Column(
               children: [
+                // nav button
                 Container(
                   padding: EdgeInsets.symmetric(vertical: 10),
                   alignment: Alignment.centerLeft,
@@ -38,6 +40,11 @@ class _DashboardState extends State<Dashboard> {
                     child: Icon(FontAwesomeIcons.house),
                   ),
                 ),
+
+                // gap
+                SizedBox(height: 5),
+
+                // data upload and project name
                 Container(
                   padding: EdgeInsets.all(10),
                   decoration: BoxDecoration(
@@ -55,14 +62,71 @@ class _DashboardState extends State<Dashboard> {
                     ],
                   ),
                 ),
-                Text('page'),
-                Text('analysis'),
+
+                // gap
+                SizedBox(height: 20),
+
+                // pages
+                Container(
+                  padding: EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.white),
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                  ),
+                  child: Column(
+                    children: [
+                      Container(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'Pages',
+                          style: TextStyle(
+                            fontStyle: Theme.of(
+                              context,
+                            ).textTheme.titleSmall!.fontStyle,
+                            fontSize: 18,
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 10),
+                      Container(
+                        padding: EdgeInsets.all(5),
+                        height: 200,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.white),
+                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                        ),
+                        child: Center(
+                          child: Text(
+                            textAlign: TextAlign.center,
+                            'Multi Page Coming Soon',
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                // gap
+                SizedBox(height: 20),
+
+                // Analysis
+                Container(
+                  padding: EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.white),
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                  ),
+                  child: Text('analysis'),
+                ),
               ],
             ),
           ),
+
+          // main bar
           Expanded(
             child: Column(
               children: [
+                // filter button
                 Container(
                   width: double.infinity,
                   height: 55,
@@ -97,6 +161,7 @@ class _DashboardState extends State<Dashboard> {
                   ),
                 ),
 
+                // graphs
                 Container(
                   width: double.infinity,
                   padding: EdgeInsets.all(10),
