@@ -24,145 +24,159 @@ class _DashboardState extends State<Dashboard> {
             width: 200,
             padding: EdgeInsets.all(10),
             color: Colors.deepPurple,
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  // nav button
-                  Container(
-                    padding: EdgeInsets.symmetric(vertical: 10),
-                    alignment: Alignment.centerLeft,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadiusGeometry.all(
-                            Radius.circular(5),
-                          ),
+            child: Column(
+              children: [
+                // nav button
+                Container(
+                  padding: EdgeInsets.symmetric(vertical: 10),
+                  alignment: Alignment.centerLeft,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadiusGeometry.all(
+                          Radius.circular(5),
                         ),
                       ),
-                      onPressed: () {},
-                      child: Icon(FontAwesomeIcons.house),
                     ),
+                    onPressed: () {},
+                    child: Icon(FontAwesomeIcons.house),
                   ),
+                ),
 
-                  // gap
-                  SizedBox(height: 5),
-
-                  // data upload and project name
-                  Container(
-                    padding: EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.white),
-                      borderRadius: BorderRadius.all(Radius.circular(10)),
-                    ),
+                Expanded(
+                  child: SingleChildScrollView(
                     child: Column(
                       children: [
-                        Text('Project Name'),
-                        SizedBox(height: 15),
-                        ElevatedButton(
-                          onPressed: () {},
-                          child: Text('Upload Dataset'),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // gap
-                  SizedBox(height: 20),
-
-                  // pages
-                  Container(
-                    padding: EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.white),
-                      borderRadius: BorderRadius.all(Radius.circular(10)),
-                    ),
-                    child: Column(
-                      children: [
-                        // title
-                        Container(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            'Pages',
-                            style: TextStyle(
-                              fontStyle: Theme.of(
-                                context,
-                              ).textTheme.titleSmall!.fontStyle,
-                              fontSize: 18,
-                            ),
-                          ),
-                        ),
+                        // scroll view starts here
 
                         // gap
-                        SizedBox(height: 10),
+                        SizedBox(height: 5),
 
-                        // "coming soon"
+                        // data upload and project name
                         Container(
-                          padding: EdgeInsets.all(5),
-                          height: 200,
+                          padding: EdgeInsets.all(10),
                           decoration: BoxDecoration(
                             border: Border.all(color: Colors.white),
                             borderRadius: BorderRadius.all(Radius.circular(10)),
                           ),
-                          child: Center(
-                            child: Text(
-                              textAlign: TextAlign.center,
-                              'Multi Page Coming Soon',
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // gap
-                  SizedBox(height: 20),
-
-                  // Analysis
-                  Container(
-                    padding: EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.white),
-                      borderRadius: BorderRadius.all(Radius.circular(10)),
-                    ),
-                    child: Column(
-                      children: [
-                        // title
-                        Container(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            'analysis',
-                            style: TextStyle(
-                              fontStyle: Theme.of(
-                                context,
-                              ).textTheme.titleSmall!.fontStyle,
-                              fontSize: 18,
-                            ),
+                          child: Column(
+                            children: [
+                              Text('Project Name'),
+                              SizedBox(height: 15),
+                              ElevatedButton(
+                                onPressed: () {},
+                                child: Text('Upload Dataset'),
+                              ),
+                            ],
                           ),
                         ),
 
                         // gap
-                        SizedBox(height: 10),
+                        SizedBox(height: 20),
 
-                        // content
+                        // pages
                         Container(
-                          padding: EdgeInsets.all(5),
-                          height: 200,
+                          padding: EdgeInsets.all(10),
                           decoration: BoxDecoration(
                             border: Border.all(color: Colors.white),
                             borderRadius: BorderRadius.all(Radius.circular(10)),
                           ),
-                          child: Center(
-                            child: Text(
-                              textAlign: TextAlign.center,
-                              'Analysis Box',
-                            ),
+                          child: Column(
+                            children: [
+                              // title
+                              Container(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  'Pages',
+                                  style: TextStyle(
+                                    fontStyle: Theme.of(
+                                      context,
+                                    ).textTheme.titleSmall!.fontStyle,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ),
+
+                              // gap
+                              SizedBox(height: 10),
+
+                              // "coming soon"
+                              Container(
+                                padding: EdgeInsets.all(5),
+                                height: 200,
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: Colors.white),
+                                  borderRadius: BorderRadius.all(
+                                    Radius.circular(10),
+                                  ),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    textAlign: TextAlign.center,
+                                    'Multi Page Coming Soon',
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
+
+                        // gap
+                        SizedBox(height: 20),
+
+                        // Analysis
+                        Container(
+                          padding: EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.white),
+                            borderRadius: BorderRadius.all(Radius.circular(10)),
+                          ),
+                          child: Column(
+                            children: [
+                              // title
+                              Container(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  'analysis',
+                                  style: TextStyle(
+                                    fontStyle: Theme.of(
+                                      context,
+                                    ).textTheme.titleSmall!.fontStyle,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ),
+
+                              // gap
+                              SizedBox(height: 10),
+
+                              // content
+                              Container(
+                                padding: EdgeInsets.all(5),
+                                height: 200,
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: Colors.white),
+                                  borderRadius: BorderRadius.all(
+                                    Radius.circular(10),
+                                  ),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    textAlign: TextAlign.center,
+                                    'Analysis Box',
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        // scroll view ends here
                       ],
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
 
