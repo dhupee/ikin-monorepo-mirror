@@ -1,4 +1,5 @@
 import 'package:fe_apps/features/graph_filter/view.dart';
+import 'package:fe_apps/features/math/view.dart';
 import 'package:fe_apps/features/project/view.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -190,7 +191,15 @@ class _DashboardState extends State<Dashboard> {
                                           fontSize: 20,
                                         ),
                                       ),
-                                      onPressed: () {},
+                                      onPressed: () {
+                                        // go to math page
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) => Math(),
+                                          ),
+                                        );
+                                      },
                                     ),
                                     Divider(indent: 10, endIndent: 10),
                                     Text(
@@ -236,7 +245,7 @@ class _DashboardState extends State<Dashboard> {
                         ),
                         child: Icon(FontAwesomeIcons.filter),
                         onPressed: () {
-                          // back to home
+                          // go to graph filter
                           Navigator.push(
                             context,
                             MaterialPageRoute(
