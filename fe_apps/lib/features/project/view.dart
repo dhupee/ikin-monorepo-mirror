@@ -54,100 +54,113 @@ class _ProjectState extends State<Project> {
           );
         },
       ),
-      floatingActionButton: SpeedDial(
-        animatedIcon: AnimatedIcons.menu_close,
-        animatedIconTheme: IconThemeData(size: 22.0),
-        children: [
-          SpeedDialChild(
-            child: Icon(FontAwesomeIcons.plus),
-            backgroundColor: Colors.blue,
-            label: 'New Project',
-            onTap: () {
-              final TextEditingController projectNameController =
-                  TextEditingController();
-              final TextEditingController circuitController =
-                  TextEditingController();
+      floatingActionButton: ProjectViewSpeedDial(viewModel: _viewModel),
+    );
+  }
+}
 
-              showDialog(
-                context: context,
-                builder: (BuildContext context) {
-                  return AlertDialog(
-                    title: const Text('Create New Project'),
-                    content: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        TextField(
-                          controller: projectNameController,
-                          decoration: const InputDecoration(
-                            hintText: 'Enter project name',
-                            border: OutlineInputBorder(),
-                          ),
-                          autofocus: true,
+// Speed Dial
+class ProjectViewSpeedDial extends StatelessWidget {
+  const ProjectViewSpeedDial({super.key, required ProjectViewmodel viewModel})
+    : _viewModel = viewModel;
+
+  final ProjectViewmodel _viewModel;
+
+  @override
+  Widget build(BuildContext context) {
+    return SpeedDial(
+      animatedIcon: AnimatedIcons.menu_close,
+      animatedIconTheme: IconThemeData(size: 22.0),
+      children: [
+        SpeedDialChild(
+          child: Icon(FontAwesomeIcons.plus),
+          backgroundColor: Colors.blue,
+          label: 'New Project',
+          onTap: () {
+            final TextEditingController projectNameController =
+                TextEditingController();
+            final TextEditingController circuitController =
+                TextEditingController();
+
+            showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return AlertDialog(
+                  title: const Text('Create New Project'),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      TextField(
+                        controller: projectNameController,
+                        decoration: const InputDecoration(
+                          hintText: 'Enter project name',
+                          border: OutlineInputBorder(),
                         ),
-                        const SizedBox(height: 10),
-                        TextField(
-                          controller: circuitController,
-                          decoration: const InputDecoration(
-                            hintText: 'Enter circuit', // Fixed hint text
-                            border: OutlineInputBorder(),
-                          ),
-                        ),
-                      ],
-                    ),
-                    actions: <Widget>[
-                      TextButton(
-                        onPressed: () {
-                          Navigator.of(context).pop();
-                        },
-                        child: const Text('Cancel'),
+                        autofocus: true,
                       ),
-                      ElevatedButton(
-                        onPressed: () {
-                          final String projectName = projectNameController.text
-                              .trim();
-                          final String circuit = circuitController.text.trim();
-
-                          if (projectName.isEmpty || circuit.isEmpty) {
-                            // Optional: Show error message
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Please enter a project name and the circuit',
-                                ),
-                              ),
-                            );
-                            return;
-                          }
-
-                          // close dialog
-                          Navigator.of(context).pop();
-
-                          // Call ViewModel function here
-                          _viewModel.createNewProject(projectName, circuit);
-
-                          // Optional: Show success message
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text('Project "$projectName" created!'),
-                            ),
-                          );
-                        },
-                        child: const Text('Create'),
+                      const SizedBox(height: 10),
+                      TextField(
+                        controller: circuitController,
+                        decoration: const InputDecoration(
+                          hintText: 'Enter circuit', // Fixed hint text
+                          border: OutlineInputBorder(),
+                        ),
                       ),
                     ],
-                  );
-                },
-              );
-            },
-          ),
-          SpeedDialChild(
-            child: Icon(FontAwesomeIcons.arrowRotateRight),
-            backgroundColor: Colors.green,
-            label: 'Refresh',
-            onTap: () => _viewModel.refreshProjects(),
-          ),
-        ],
-      ),
+                  ),
+                  actions: <Widget>[
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: const Text('Cancel'),
+                    ),
+                    ElevatedButton(
+                      onPressed: () {
+                        final String projectName = projectNameController.text
+                            .trim();
+                        final String circuit = circuitController.text.trim();
+
+                        if (projectName.isEmpty || circuit.isEmpty) {
+                          // Optional: Show error message
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Please enter a project name and the circuit',
+                              ),
+                            ),
+                          );
+                          return;
+                        }
+
+                        // close dialog
+                        Navigator.of(context).pop();
+
+                        // Call ViewModel function here
+                        _viewModel.createNewProject(projectName, circuit);
+
+                        // Optional: Show success message
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('Project "$projectName" created!'),
+                          ),
+                        );
+                      },
+                      child: const Text('Create'),
+                    ),
+                  ],
+                );
+              },
+            );
+          },
+        ),
+        SpeedDialChild(
+          child: Icon(FontAwesomeIcons.arrowRotateRight),
+          backgroundColor: Colors.green,
+          label: 'Refresh',
+          onTap: () => _viewModel.refreshProjects(),
+        ),
+      ],
     );
   }
 }
@@ -238,6 +251,7 @@ class ProjectCard extends StatelessWidget {
         return AlertDialog(
           title: const Text('Delete Project'),
           content: Text(
+            // ignore: lines_longer_than_80_chars
             'Are you sure you want to delete "$projectTitle"? This action cannot be undone.',
           ),
           actions: <Widget>[
