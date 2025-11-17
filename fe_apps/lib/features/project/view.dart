@@ -43,7 +43,7 @@ class _ProjectState extends State<Project> {
               ),
               Expanded(
                 child: Container(
-                  padding: const EdgeInsets.all(40),
+                  padding: const EdgeInsets.all(30),
                   color: Theme.of(context).colorScheme.surfaceBright,
                   alignment: Alignment.center,
                   // Pass the ViewModel to ProjectList
