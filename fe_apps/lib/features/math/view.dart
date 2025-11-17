@@ -1,3 +1,4 @@
+import 'package:fe_apps/features/dashboard/view.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -28,8 +29,15 @@ class _MathState extends State<Math> {
                     spacing: 8,
                     children: [
                       OutlinedButton(
-                        // TODO: go to home
-                        onPressed: () {},
+                        onPressed: () {
+                          // back to dashboard
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => Dashboard(),
+                            ),
+                          );
+                        },
                         child: Icon(FontAwesomeIcons.arrowLeft),
                       ),
                       Text(
@@ -41,6 +49,7 @@ class _MathState extends State<Math> {
                           showDialog(
                             context: context,
                             builder: (BuildContext context) {
+                              // show info about the page
                               return AlertDialog(
                                 title: const Text('Math Section'),
                                 content: const Text(
@@ -78,11 +87,12 @@ class _MathState extends State<Math> {
                     spacing: 10,
                     children: [
                       OutlinedButton(
+                        // TODO: add math pair
                         onPressed: () {},
                         child: Icon(FontAwesomeIcons.plus, size: 14),
                       ),
                       OutlinedButton(
-                        // TODO: Apply the graph that we need to be served
+                        // TODO: Apply the math pair
                         onPressed: () {},
                         child: Text(
                           'APPLY',
