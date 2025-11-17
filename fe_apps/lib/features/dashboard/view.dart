@@ -168,11 +168,37 @@ class _DashboardState extends State<Dashboard> {
                                     Radius.circular(10),
                                   ),
                                 ),
-                                child: Center(
-                                  child: Text(
-                                    textAlign: TextAlign.center,
-                                    'Analysis Box',
-                                  ),
+                                child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    ElevatedButton(
+                                      style: ElevatedButton.styleFrom(
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadiusGeometry.all(
+                                                Radius.circular(5),
+                                              ),
+                                        ),
+                                      ),
+                                      child: Text(
+                                        'Math',
+                                        style: TextStyle(
+                                          fontStyle: Theme.of(
+                                            context,
+                                          ).textTheme.titleSmall!.fontStyle,
+                                          fontSize: 20,
+                                        ),
+                                      ),
+                                      onPressed: () {},
+                                    ),
+                                    Divider(indent: 10, endIndent: 10),
+                                    Text(
+                                      textAlign: TextAlign.center,
+                                      // ignore: lines_longer_than_80_chars
+                                      'More analysis method \n coming soon...',
+                                    ),
+                                  ],
                                 ),
                               ),
                             ],
@@ -247,6 +273,8 @@ class _DashboardState extends State<Dashboard> {
                         for (int mock in mock_list)
                           // TODO: Extract later
                           Container(
+                            // TODO: adjust the height
+                            height: 80,
                             margin: EdgeInsets.symmetric(horizontal: 5),
                             // padding: EdgeInsets.all(10),
                             decoration: BoxDecoration(
@@ -260,20 +288,18 @@ class _DashboardState extends State<Dashboard> {
                                 Container(
                                   padding: EdgeInsets.all(5),
                                   margin: EdgeInsets.all(5),
-                                  decoration: BoxDecoration(
-                                    border: Border.all(color: Colors.white),
-                                  ),
                                   child: Text(
                                     'graphs $mock',
                                     style: TextStyle(
                                       fontStyle: Theme.of(
                                         context,
                                       ).textTheme.titleSmall!.fontStyle,
-                                      fontSize: 16,
+                                      fontSize: 18,
                                     ),
                                   ),
                                 ),
-                                SizedBox(width: 5),
+                                VerticalDivider(indent: 10, endIndent: 10),
+                                // TODO: add horizontal scroll view if it exist
                                 Text('graphs'),
                               ],
                             ),
