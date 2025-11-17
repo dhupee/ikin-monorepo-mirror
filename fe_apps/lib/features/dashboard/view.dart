@@ -75,6 +75,7 @@ class _DashboardState extends State<Dashboard> {
                   ),
                   child: Column(
                     children: [
+                      // title
                       Container(
                         alignment: Alignment.centerLeft,
                         child: Text(
@@ -87,7 +88,11 @@ class _DashboardState extends State<Dashboard> {
                           ),
                         ),
                       ),
+
+                      // gap
                       SizedBox(height: 10),
+
+                      // "coming soon"
                       Container(
                         padding: EdgeInsets.all(5),
                         height: 200,
@@ -116,7 +121,42 @@ class _DashboardState extends State<Dashboard> {
                     border: Border.all(color: Colors.white),
                     borderRadius: BorderRadius.all(Radius.circular(10)),
                   ),
-                  child: Text('analysis'),
+                  child: Column(
+                    children: [
+                      // title
+                      Container(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'analysis',
+                          style: TextStyle(
+                            fontStyle: Theme.of(
+                              context,
+                            ).textTheme.titleSmall!.fontStyle,
+                            fontSize: 18,
+                          ),
+                        ),
+                      ),
+
+                      // gap
+                      SizedBox(height: 10),
+
+                      // content
+                      Container(
+                        padding: EdgeInsets.all(5),
+                        height: 200,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.white),
+                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                        ),
+                        child: Center(
+                          child: Text(
+                            textAlign: TextAlign.center,
+                            'Analysis Box',
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
