@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -17,9 +18,47 @@ class _DashboardState extends State<Dashboard> {
         children: [
           Container(
             height: double.infinity,
+            width: 200,
             padding: EdgeInsets.all(10),
             color: Colors.deepPurple,
-            child: Center(child: Text('dash')),
+            child: Column(
+              children: [
+                Container(
+                  padding: EdgeInsets.symmetric(vertical: 10),
+                  alignment: Alignment.centerLeft,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadiusGeometry.all(
+                          Radius.circular(5),
+                        ),
+                      ),
+                    ),
+                    onPressed: () {},
+                    child: Icon(FontAwesomeIcons.house),
+                  ),
+                ),
+                Container(
+                  padding: EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.white),
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                  ),
+                  child: Column(
+                    children: [
+                      Text('Project Name'),
+                      SizedBox(height: 15),
+                      ElevatedButton(
+                        onPressed: () {},
+                        child: Text('Upload Dataset'),
+                      ),
+                    ],
+                  ),
+                ),
+                Text('page'),
+                Text('analysis'),
+              ],
+            ),
           ),
           Expanded(
             child: Column(
@@ -39,8 +78,8 @@ class _DashboardState extends State<Dashboard> {
                             ),
                           ),
                         ),
+                        child: Icon(FontAwesomeIcons.filter),
                         onPressed: () {},
-                        child: Text('Filter'),
                       ),
                       Spacer(),
                       ElevatedButton(
@@ -51,17 +90,18 @@ class _DashboardState extends State<Dashboard> {
                             ),
                           ),
                         ),
+                        child: Icon(FontAwesomeIcons.floppyDisk),
                         onPressed: () {},
-                        child: Text('Save'),
                       ),
                     ],
                   ),
                 ),
 
                 Container(
+                  width: double.infinity,
                   padding: EdgeInsets.all(10),
                   color: Colors.red,
-                  child: Text('graphs'),
+                  child: Center(child: Text('graphs')),
                 ),
               ],
             ),
