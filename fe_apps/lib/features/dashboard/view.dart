@@ -1,3 +1,5 @@
+import 'package:fe_apps/features/graph_filter/view.dart';
+import 'package:fe_apps/features/project/view.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -11,7 +13,7 @@ class Dashboard extends StatefulWidget {
 class _DashboardState extends State<Dashboard> {
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+    // final screenHeight = MediaQuery.of(context).size.height;
 
     List<int> mock_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
@@ -38,8 +40,14 @@ class _DashboardState extends State<Dashboard> {
                         ),
                       ),
                     ),
-                    onPressed: () {},
                     child: Icon(FontAwesomeIcons.house),
+                    onPressed: () {
+                      // back to home
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => Project()),
+                      );
+                    },
                   ),
                 ),
 
@@ -113,7 +121,7 @@ class _DashboardState extends State<Dashboard> {
                                 child: Center(
                                   child: Text(
                                     textAlign: TextAlign.center,
-                                    'Multi Page Coming Soon',
+                                    'Multi Page \n Coming Soon...',
                                   ),
                                 ),
                               ),
@@ -137,7 +145,7 @@ class _DashboardState extends State<Dashboard> {
                               Container(
                                 alignment: Alignment.centerLeft,
                                 child: Text(
-                                  'analysis',
+                                  'Analysis',
                                   style: TextStyle(
                                     fontStyle: Theme.of(
                                       context,
@@ -201,7 +209,15 @@ class _DashboardState extends State<Dashboard> {
                           ),
                         ),
                         child: Icon(FontAwesomeIcons.filter),
-                        onPressed: () {},
+                        onPressed: () {
+                          // back to home
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => GraphFilter(),
+                            ),
+                          );
+                        },
                       ),
                       Spacer(),
                       ElevatedButton(
@@ -229,10 +245,38 @@ class _DashboardState extends State<Dashboard> {
                       spacing: 5,
                       children: [
                         for (int mock in mock_list)
+                          // TODO: Extract later
                           Container(
-                            padding: EdgeInsets.all(10),
-                            color: Colors.red,
-                            child: Text('graphs $mock'),
+                            margin: EdgeInsets.symmetric(horizontal: 5),
+                            // padding: EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(5),
+                              ),
+                              color: Colors.red,
+                            ),
+                            child: Row(
+                              children: [
+                                Container(
+                                  padding: EdgeInsets.all(5),
+                                  margin: EdgeInsets.all(5),
+                                  decoration: BoxDecoration(
+                                    border: Border.all(color: Colors.white),
+                                  ),
+                                  child: Text(
+                                    'graphs $mock',
+                                    style: TextStyle(
+                                      fontStyle: Theme.of(
+                                        context,
+                                      ).textTheme.titleSmall!.fontStyle,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(width: 5),
+                                Text('graphs'),
+                              ],
+                            ),
                           ),
                       ],
                     ),
