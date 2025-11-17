@@ -13,6 +13,8 @@ class _DashboardState extends State<Dashboard> {
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
 
+    List<int> mock_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
     return Scaffold(
       body: Row(
         children: [
@@ -201,12 +203,24 @@ class _DashboardState extends State<Dashboard> {
                   ),
                 ),
 
+                // gap
+                SizedBox(height: 10),
+
                 // graphs
-                Container(
-                  width: double.infinity,
-                  padding: EdgeInsets.all(10),
-                  color: Colors.red,
-                  child: Center(child: Text('graphs')),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      spacing: 5,
+                      children: [
+                        for (int mock in mock_list)
+                          Container(
+                            padding: EdgeInsets.all(10),
+                            color: Colors.red,
+                            child: Text('graphs $mock'),
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
