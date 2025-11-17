@@ -1,3 +1,4 @@
+import 'package:fe_apps/features/dashboard/view.dart';
 import 'package:fe_apps/features/project/view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -31,10 +32,10 @@ class MyApp extends StatelessWidget {
       title: 'Ikin App',
       theme: brightness == Brightness.light ? theme.light() : theme.dark(),
       debugShowCheckedModeBanner: true,
-      home: const Project(),
+      // home: const Project(),
 
       // NOTE: don't delete this, useful to testing different pages
-      // home: const Math(),
+      home: const Dashboard(),
     );
   }
 }
