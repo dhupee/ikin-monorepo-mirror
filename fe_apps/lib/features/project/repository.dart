@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:fe_apps/features/project/model.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
@@ -16,7 +17,7 @@ class ProjectRepository {
   var logger = Logger();
 
   // fetch list of projects
-  Future<List> getProjectList(bool debug) async {
+  Future<List<Project>> getProjectList(bool debug) async {
     if (debug) {
       try {
         // Randomly pick one of the JSON files
@@ -26,10 +27,7 @@ class ProjectRepository {
         logger.d('Loading mock data from: $filePath');
 
         // Use rootBundle for assets
-        List<List<dynamic>> projects = await _parseJsonFromAssets(
-          filePath,
-          logger,
-        );
+        List<Project> projects = await _parseJsonFromAssets(filePath, logger);
         logger.d('Loaded ${projects.length} projects from $filePath');
         return projects;
       } catch (e) {
@@ -60,7 +58,7 @@ class ProjectRepository {
           logger.d('Loading data from API');
           String responseBody = res.body;
 
-          List<List<dynamic>> projects = await _parseJsonFromString(
+          List<Project> projects = await _parseJsonFromString(
             responseBody,
             logger,
           );
@@ -233,7 +231,7 @@ class ProjectRepository {
   }
 
   // For loading from assets (file paths)
-  Future<List<List<dynamic>>> _parseJsonFromAssets(
+  Future<List<Project>> _parseJsonFromAssets(
     String filePath,
     Logger logger,
   ) async {
@@ -247,7 +245,7 @@ class ProjectRepository {
   }
 
   // For parsing API response (JSON string)
-  Future<List<List<dynamic>>> _parseJsonFromString(
+  Future<List<Project>> _parseJsonFromString(
     String jsonString,
     Logger logger,
   ) async {
@@ -260,20 +258,16 @@ class ProjectRepository {
   }
 
   // Common JSON parsing logic
-  List<List<dynamic>> _parseProjectListData(String jsonString, Logger logger) {
+  List<Project> _parseProjectListData(String jsonString, Logger logger) {
     final jsonData = json.decode(jsonString) as Map<String, dynamic>;
     final dataList = jsonData['data'] as List;
 
-    List<List<dynamic>> projects = dataList.map<List<dynamic>>((item) {
-      return [
-        item['id'] as String,
-        item['project_name'] as String,
-        item['circuit'] as String,
-      ];
+    List<Project> projects = dataList.map<Project>((item) {
+      return Project.fromJson(item);
     }).toList();
 
     for (var project in projects) {
-      logger.d('ID: ${project[0]}, Name: ${project[1]}');
+      logger.d('ID: ${project.id}, Name: ${project.name}');
     }
 
     return projects;

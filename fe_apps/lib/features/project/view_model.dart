@@ -1,4 +1,5 @@
 import 'package:fe_apps/features/project/repository.dart';
+import 'package:fe_apps/features/project/model.dart';
 import 'package:flutter/material.dart';
 
 class ProjectViewmodel extends ChangeNotifier {
@@ -6,7 +7,7 @@ class ProjectViewmodel extends ChangeNotifier {
   String? _error;
 
   // project list
-  List<dynamic>? _projectList;
+  List<Project>? _projectList;
   bool _projectListIsLoading = false;
 
   // create new project
@@ -22,7 +23,7 @@ class ProjectViewmodel extends ChangeNotifier {
   String? get error => _error;
 
   bool get projectListIsLoading => _projectListIsLoading;
-  List<dynamic>? get projectList => _projectList;
+  List<Project>? get projectList => _projectList;
 
   bool get projectCreateSuccess => _projectCreateSuccess;
 

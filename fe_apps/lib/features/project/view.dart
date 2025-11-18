@@ -1,5 +1,6 @@
 import 'package:fe_apps/features/dashboard/view.dart';
 import 'package:fe_apps/features/project/view_model.dart';
+import 'package:fe_apps/features/project/model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -214,9 +215,9 @@ class _ProjectListState extends State<ProjectList> {
             children: [
               for (var project in projectList)
                 ProjectCard(
-                  projectId: project[0],
-                  projectTitle: project[1], // Project Title
-                  projectCircuit: project[2], // Project Circuit
+                  projectId: project.id,
+                  projectTitle: project.name,
+                  projectCircuit: project.circuit, // Project Circuit
                   viewModel: widget.viewModel, // Pass viewModel to ProjectCard
                 ),
               const SizedBox(height: 20),
