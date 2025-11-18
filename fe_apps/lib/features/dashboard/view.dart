@@ -18,6 +18,7 @@ class _DashboardState extends State<Dashboard> {
 
     List<int> mock_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
+    var projectName = 'Project Name';
     return Scaffold(
       body: Row(
         children: [
@@ -26,7 +27,9 @@ class _DashboardState extends State<Dashboard> {
             height: double.infinity,
             width: 200,
             padding: EdgeInsets.all(10),
-            color: Colors.deepPurple,
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.primaryContainer,
+            ),
             child: Column(
               children: [
                 // nav button
@@ -70,7 +73,15 @@ class _DashboardState extends State<Dashboard> {
                           ),
                           child: Column(
                             children: [
-                              Text('Project Name'),
+                              Text(
+                                projectName,
+                                style: TextStyle(
+                                  fontStyle: Theme.of(
+                                    context,
+                                  ).textTheme.headlineSmall!.fontStyle,
+                                  fontSize: 18,
+                                ),
+                              ),
                               SizedBox(height: 15),
                               ElevatedButton(
                                 onPressed: () {},
@@ -232,7 +243,10 @@ class _DashboardState extends State<Dashboard> {
                   width: double.infinity,
                   height: 55,
                   padding: EdgeInsets.all(10),
-                  color: Colors.blue,
+                  // margin: EdgeInsets.only(left: 5, right: 5),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.secondaryContainer,
+                  ),
                   child: Row(
                     children: [
                       ElevatedButton(
@@ -279,7 +293,7 @@ class _DashboardState extends State<Dashboard> {
                     child: Column(
                       spacing: 5,
                       children: [
-                        for (int mock in mock_list)
+                        for (int graphName in mock_list)
                           // TODO: Extract later
                           Container(
                             // TODO: adjust the height
@@ -290,7 +304,9 @@ class _DashboardState extends State<Dashboard> {
                               borderRadius: BorderRadius.all(
                                 Radius.circular(5),
                               ),
-                              color: Colors.red,
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.secondaryContainer,
                             ),
                             child: Row(
                               children: [
@@ -298,7 +314,7 @@ class _DashboardState extends State<Dashboard> {
                                   padding: EdgeInsets.all(5),
                                   margin: EdgeInsets.all(5),
                                   child: Text(
-                                    'graphs $mock',
+                                    'graphs $graphName',
                                     style: TextStyle(
                                       fontStyle: Theme.of(
                                         context,
@@ -307,7 +323,11 @@ class _DashboardState extends State<Dashboard> {
                                     ),
                                   ),
                                 ),
-                                VerticalDivider(indent: 10, endIndent: 10),
+                                VerticalDivider(
+                                  color: Colors.white,
+                                  indent: 10,
+                                  endIndent: 10,
+                                ),
                                 // TODO: add horizontal scroll view if it exist
                                 Text('graphs'),
                               ],
