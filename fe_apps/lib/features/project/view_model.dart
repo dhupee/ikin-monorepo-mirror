@@ -15,6 +15,9 @@ class ProjectViewmodel extends ChangeNotifier {
   // delete project
   bool _projectDeleteSuccess = false;
 
+  // rename project
+  bool _projectRenameSuccess = false;
+
   // get variable
   String? get error => _error;
 
@@ -24,6 +27,8 @@ class ProjectViewmodel extends ChangeNotifier {
   bool get projectCreateSuccess => _projectCreateSuccess;
 
   bool get projectDeleteSuccess => _projectDeleteSuccess;
+
+  bool get projectRenameSuccess => _projectRenameSuccess;
 
   Future<void> getProjectList() async {
     _projectListIsLoading = true;
@@ -74,13 +79,37 @@ class ProjectViewmodel extends ChangeNotifier {
     _error = null;
 
     try {
-      _projectCreateSuccess = await ProjectRepository().deleteProject(
+      _projectDeleteSuccess = await ProjectRepository().deleteProject(
         projectId,
       );
     } catch (error) {
       _error = error.toString();
     } finally {
       _projectDeleteSuccess = true;
+      notifyListeners();
+
+      refreshProjects();
+    }
+  }
+
+  Future<void> renameProject(
+    String projectId,
+    String newProjectTitle,
+    String newCircuitName,
+  ) async {
+    _projectRenameSuccess = false;
+    _error = null;
+
+    try {
+      _projectRenameSuccess = await ProjectRepository().renameProject(
+        projectId,
+        newProjectTitle,
+        newCircuitName,
+      );
+    } catch (error) {
+      _error = error.toString();
+    } finally {
+      _projectRenameSuccess = true;
       notifyListeners();
 
       refreshProjects();

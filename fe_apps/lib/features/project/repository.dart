@@ -15,6 +15,7 @@ class ProjectRepository {
 
   var logger = Logger();
 
+  // fetch list of projects
   Future<List> getProjectList(bool debug) async {
     if (debug) {
       try {
@@ -73,6 +74,7 @@ class ProjectRepository {
     }
   }
 
+  // create new project
   Future<bool> createNewProject(String projectName, String circuit) async {
     try {
       String endpoint = 'api/v1/need/save_project';
@@ -128,6 +130,7 @@ class ProjectRepository {
     }
   }
 
+  // delete a project
   Future<bool> deleteProject(String projectId) async {
     try {
       String endpoint = 'api/v1/need/delete_project/${projectId}';
@@ -165,6 +168,66 @@ class ProjectRepository {
       }
     } catch (e) {
       logger.e('Error deleting project: $e');
+      return false;
+    }
+  }
+
+  // rename a project
+  Future<bool> renameProject(
+    String projectId,
+    String newProjectTitle,
+    String newCircuitName,
+  ) async {
+    try {
+      final String endpoint = 'api/v1/need/update_project';
+
+      final headers = {'content-type': 'application/json'};
+
+      final data =
+          // ignore: lines_longer_than_80_chars
+          '{\n  "id": "$projectId",\n  "new_name": "$newProjectTitle",\n  "circuit": "$newCircuitName"\n}';
+
+      // http put
+      http.Response res;
+      if (useCors == 'TRUE') {
+        res = await http.put(
+          Uri.parse(corsProxyUrl + apiUrl + endpoint),
+          headers: headers,
+          body: data,
+        );
+      } else if (useCors == 'FALSE') {
+        res = await http.put(
+          Uri.parse(apiUrl + endpoint),
+          headers: headers,
+          body: data,
+        );
+      } else {
+        throw Exception('USE_CORS is not set in .env file');
+      }
+
+      // gets error if not 200
+      final status = res.statusCode;
+      final String responseBody;
+      if (status != 200) {
+        logger.e('http.get error: statusCode= $status');
+        throw Exception('http.get error: statusCode= $status');
+      } else {
+        logger.d('Loading data from API');
+        responseBody = res.body;
+      }
+
+      // parse response body
+      final success = json.decode(responseBody)['success'];
+      if (success == false) {
+        String message = json.decode(responseBody)['message'];
+        logger.e('Project failed to be renamed');
+        throw Exception(message);
+      } else {
+        logger.d('Project renamed successfully');
+        return true;
+      }
+    } catch (e) {
+      logger.e('Error renaming project: $e');
       return false;
     }
   }
