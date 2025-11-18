@@ -168,6 +168,7 @@ class ProjectViewSpeedDial extends StatelessWidget {
 
 // Update ProjectList to accept ViewModel from parent
 class ProjectList extends StatefulWidget {
+  // use parent viewmodel, dont init new one
   final ProjectViewmodel viewModel;
 
   const ProjectList({super.key, required this.viewModel});
@@ -180,7 +181,9 @@ class _ProjectListState extends State<ProjectList> {
   @override
   void initState() {
     super.initState();
-    // Use the ViewModel passed from parent, don't create a new one
+
+    // run the function
+    // but must use the ViewModel passed from parent
     widget.viewModel.getProjectList();
   }
 
