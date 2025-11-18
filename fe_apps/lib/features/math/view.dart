@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class Math extends StatefulWidget {
-  const Math({super.key});
+  final String projectId;
+  final String projectTitle;
+
+  const Math({super.key, required this.projectId, required this.projectTitle});
 
   @override
   State<Math> createState() => _MathState();
@@ -34,7 +37,10 @@ class _MathState extends State<Math> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => Dashboard(),
+                              builder: (context) => Dashboard(
+                                projectId: widget.projectId,
+                                projectTitle: widget.projectTitle,
+                              ),
                             ),
                           );
                         },

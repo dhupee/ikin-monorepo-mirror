@@ -5,7 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class Dashboard extends StatefulWidget {
-  const Dashboard({super.key});
+  final String projectId;
+  final String projectTitle;
+
+  const Dashboard({
+    super.key,
+    required this.projectId,
+    required this.projectTitle,
+  });
 
   @override
   State<Dashboard> createState() => _DashboardState();
@@ -18,7 +25,9 @@ class _DashboardState extends State<Dashboard> {
 
     List<int> mock_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
-    var projectName = 'Project Name';
+    var projectId = widget.projectId;
+    var projectTitle = widget.projectTitle;
+
     return Scaffold(
       body: Row(
         children: [
@@ -74,7 +83,7 @@ class _DashboardState extends State<Dashboard> {
                           child: Column(
                             children: [
                               Text(
-                                projectName,
+                                projectTitle,
                                 style: TextStyle(
                                   fontStyle: Theme.of(
                                     context,
@@ -207,7 +216,10 @@ class _DashboardState extends State<Dashboard> {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                            builder: (context) => Math(),
+                                            builder: (context) => Math(
+                                              projectId: projectId,
+                                              projectTitle: projectTitle,
+                                            ),
                                           ),
                                         );
                                       },
@@ -260,10 +272,14 @@ class _DashboardState extends State<Dashboard> {
                         child: Icon(FontAwesomeIcons.filter),
                         onPressed: () {
                           // go to graph filter
+                          // back to dashboard
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => GraphFilter(),
+                              builder: (context) => GraphFilter(
+                                projectId: widget.projectId,
+                                projectTitle: widget.projectTitle,
+                              ),
                             ),
                           );
                         },

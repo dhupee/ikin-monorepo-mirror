@@ -3,7 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class GraphFilter extends StatefulWidget {
-  const GraphFilter({super.key});
+  final String projectId;
+  final String projectTitle;
+
+  const GraphFilter({
+    super.key,
+    required this.projectId,
+    required this.projectTitle,
+  });
 
   @override
   State<GraphFilter> createState() => _GraphFilterState();
@@ -29,11 +36,14 @@ class _GraphFilterState extends State<GraphFilter> {
                     children: [
                       OutlinedButton(
                         onPressed: () {
+                          // back to dashboard
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              // TODO: add parameter once it's there
-                              builder: (context) => Dashboard(),
+                              builder: (context) => Dashboard(
+                                projectId: widget.projectId,
+                                projectTitle: widget.projectTitle,
+                              ),
                             ),
                           );
                         },
