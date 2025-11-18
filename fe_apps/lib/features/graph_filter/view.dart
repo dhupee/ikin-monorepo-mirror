@@ -1,9 +1,15 @@
+import 'package:fe_apps/features/dashboard/view.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-class GraphFilter extends StatelessWidget {
+class GraphFilter extends StatefulWidget {
   const GraphFilter({super.key});
 
+  @override
+  State<GraphFilter> createState() => _GraphFilterState();
+}
+
+class _GraphFilterState extends State<GraphFilter> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,8 +28,15 @@ class GraphFilter extends StatelessWidget {
                     spacing: 8,
                     children: [
                       OutlinedButton(
-                        // TODO: go to home
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              // TODO: add parameter once it's there
+                              builder: (context) => Dashboard(),
+                            ),
+                          );
+                        },
                         child: Icon(FontAwesomeIcons.arrowLeft),
                       ),
                       Text(
