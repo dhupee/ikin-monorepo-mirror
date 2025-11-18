@@ -1,3 +1,4 @@
+import 'package:fe_apps/features/dashboard/view.dart';
 import 'package:fe_apps/features/project/view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
@@ -297,9 +298,14 @@ class ProjectCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        // NOTE: placeholder function
-
-        print('project "$projectTitle" tapped');
+        // go to their respective dashboard
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) =>
+                Dashboard(projectId: projectId, projectTitle: projectTitle),
+          ),
+        );
       },
       child: Container(
         alignment: Alignment.centerLeft,
