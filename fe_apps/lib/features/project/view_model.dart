@@ -7,7 +7,7 @@ class ProjectViewmodel extends ChangeNotifier {
   String? _error;
 
   // project list
-  List<Project>? _projectList;
+  List<ProjectModel>? _projectList;
   bool _projectListIsLoading = false;
 
   // create new project
@@ -23,7 +23,7 @@ class ProjectViewmodel extends ChangeNotifier {
   String? get error => _error;
 
   bool get projectListIsLoading => _projectListIsLoading;
-  List<Project>? get projectList => _projectList;
+  List<ProjectModel>? get projectList => _projectList;
 
   bool get projectCreateSuccess => _projectCreateSuccess;
 

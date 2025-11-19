@@ -17,7 +17,7 @@ class ProjectRepository {
   var logger = Logger();
 
   // fetch list of projects
-  Future<List<Project>> getProjectList(bool debug) async {
+  Future<List<ProjectModel>> getProjectList(bool debug) async {
     if (debug) {
       try {
         // Randomly pick one of the JSON files
@@ -27,7 +27,10 @@ class ProjectRepository {
         logger.d('Loading mock data from: $filePath');
 
         // Use rootBundle for assets
-        List<Project> projects = await _parseJsonFromAssets(filePath, logger);
+        List<ProjectModel> projects = await _parseJsonFromAssets(
+          filePath,
+          logger,
+        );
         logger.d('Loaded ${projects.length} projects from $filePath');
         return projects;
       } catch (e) {
@@ -58,7 +61,7 @@ class ProjectRepository {
           logger.d('Loading data from API');
           String responseBody = res.body;
 
-          List<Project> projects = await _parseJsonFromString(
+          List<ProjectModel> projects = await _parseJsonFromString(
             responseBody,
             logger,
           );
@@ -81,7 +84,7 @@ class ProjectRepository {
 
       final data =
           // ignore: lines_longer_than_80_chars
-          '{\n  "project_name": "${projectName}",\n  "circuit": "${circuit}",\n  "note": " "\n}';
+          '{\n  "project_name": "$projectName",\n  "circuit": "$circuit",\n  "note": " "\n}';
 
       // http post
       http.Response res;
@@ -131,7 +134,7 @@ class ProjectRepository {
   // delete a project
   Future<bool> deleteProject(String projectId) async {
     try {
-      String endpoint = 'api/v1/need/delete_project/${projectId}';
+      String endpoint = 'api/v1/need/delete_project/$projectId';
 
       // http delete
       http.Response res;
@@ -231,7 +234,7 @@ class ProjectRepository {
   }
 
   // For loading from assets (file paths)
-  Future<List<Project>> _parseJsonFromAssets(
+  Future<List<ProjectModel>> _parseJsonFromAssets(
     String filePath,
     Logger logger,
   ) async {
@@ -245,7 +248,7 @@ class ProjectRepository {
   }
 
   // For parsing API response (JSON string)
-  Future<List<Project>> _parseJsonFromString(
+  Future<List<ProjectModel>> _parseJsonFromString(
     String jsonString,
     Logger logger,
   ) async {
@@ -258,12 +261,12 @@ class ProjectRepository {
   }
 
   // Common JSON parsing logic
-  List<Project> _parseProjectListData(String jsonString, Logger logger) {
+  List<ProjectModel> _parseProjectListData(String jsonString, Logger logger) {
     final jsonData = json.decode(jsonString) as Map<String, dynamic>;
     final dataList = jsonData['data'] as List;
 
-    List<Project> projects = dataList.map<Project>((item) {
-      return Project.fromJson(item);
+    List<ProjectModel> projects = dataList.map<ProjectModel>((item) {
+      return ProjectModel.fromJson(item);
     }).toList();
 
     for (var project in projects) {
