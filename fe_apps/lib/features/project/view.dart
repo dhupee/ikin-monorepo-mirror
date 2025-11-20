@@ -40,7 +40,17 @@ class _ProjectState extends State<Project> {
                 padding: EdgeInsets.all(screenHeight * 0.1 / 2),
                 width: double.infinity,
                 color: Theme.of(context).colorScheme.surface,
-                child: Center(child: Text('Logo')),
+                child: Center(
+                  child: Text(
+                    'Ikin',
+                    style: TextStyle(
+                      fontStyle: Theme.of(
+                        context,
+                      ).textTheme.titleLarge!.fontStyle,
+                      fontSize: 36,
+                    ),
+                  ),
+                ),
               ),
               Expanded(
                 child: Container(
