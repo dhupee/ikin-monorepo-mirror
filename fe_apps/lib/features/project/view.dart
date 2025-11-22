@@ -1,3 +1,4 @@
+import 'package:fe_apps/features/dashboard/view.dart';
 import 'package:fe_apps/features/project/view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
@@ -36,7 +37,17 @@ class _ProjectState extends State<Project> {
                 padding: EdgeInsets.all(screenHeight * 0.1 / 2),
                 width: double.infinity,
                 color: Theme.of(context).colorScheme.surface,
-                child: Center(child: Text('Logo')),
+                child: Center(
+                  child: Text(
+                    'Ikin',
+                    style: TextStyle(
+                      fontStyle: Theme.of(
+                        context,
+                      ).textTheme.titleLarge!.fontStyle,
+                      fontSize: 36,
+                    ),
+                  ),
+                ),
               ),
               Expanded(
                 child: Container(
@@ -150,6 +161,7 @@ class _ProjectState extends State<Project> {
 
 // Update ProjectList to accept ViewModel from parent
 class ProjectList extends StatefulWidget {
+  // use parent viewmodel, dont init new one
   final ProjectViewmodel viewModel;
 
   const ProjectList({super.key, required this.viewModel});
@@ -162,7 +174,9 @@ class _ProjectListState extends State<ProjectList> {
   @override
   void initState() {
     super.initState();
-    // Use the ViewModel passed from parent, don't create a new one
+
+    // run the function
+    // but must use the ViewModel passed from parent
     widget.viewModel.getProjectList();
   }
 
@@ -193,9 +207,9 @@ class _ProjectListState extends State<ProjectList> {
             children: [
               for (var project in projectList)
                 ProjectCard(
-                  projectId: project[0],
-                  projectTitle: project[1], // Project Title
-                  projectCircuit: project[2], // Project Circuit
+                  projectId: project.id,
+                  projectTitle: project.name,
+                  projectCircuit: project.circuit, // Project Circuit
                   viewModel: widget.viewModel, // Pass viewModel to ProjectCard
                 ),
               const SizedBox(height: 20),
@@ -275,13 +289,102 @@ class ProjectCard extends StatelessWidget {
     );
   }
 
+  void _showRenameConfirmationDialog(BuildContext context) {
+    final TextEditingController newProjectNameController =
+        TextEditingController();
+    final TextEditingController newCircuitNameController =
+        TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Rename Project'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: newProjectNameController,
+                decoration: const InputDecoration(
+                  hintText: 'Enter new project name',
+                  border: OutlineInputBorder(),
+                ),
+                autofocus: true,
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: newCircuitNameController,
+                decoration: const InputDecoration(
+                  hintText:
+                      // ignore: lines_longer_than_80_chars
+                      'Enter new circuit name', // Fixed hint text
+                  border: OutlineInputBorder(),
+                ),
+              ),
+            ],
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                final String newProjectName = newProjectNameController.text
+                    .trim();
+                final String newCircuitName = newCircuitNameController.text
+                    .trim();
+
+                if (newProjectName.isEmpty || newCircuitName.isEmpty) {
+                  // Optional: Show error message
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        // ignore: lines_longer_than_80_chars
+                        'Please enter a new project name and the circuit',
+                      ),
+                    ),
+                  );
+                  return;
+                }
+
+                // close dialog
+                Navigator.of(context).pop();
+
+                // Call ViewModel function here
+                viewModel.renameProject(
+                  projectId,
+                  newProjectName,
+                  newCircuitName,
+                );
+
+                // Optional: Show success message
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Project "$newProjectName" renamed!')),
+                );
+              },
+              child: const Text('Rename'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        // NOTE: placeholder function
-
-        print('project "$projectTitle" tapped');
+        // go to their respective dashboard
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) =>
+                Dashboard(projectId: projectId, projectTitle: projectTitle),
+          ),
+        );
       },
       child: Container(
         alignment: Alignment.centerLeft,
@@ -329,7 +432,9 @@ class ProjectCard extends StatelessWidget {
                 children: [
                   OutlinedButton(
                     style: ButtonStyle(),
-                    onPressed: () {},
+                    onPressed: () {
+                      _showRenameConfirmationDialog(context);
+                    },
                     child: Text('Rename'),
                   ),
                   const SizedBox(width: 30),

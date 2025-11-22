@@ -1,8 +1,12 @@
+import 'package:fe_apps/features/dashboard/view.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class Math extends StatefulWidget {
-  const Math({super.key});
+  final String projectId;
+  final String projectTitle;
+
+  const Math({super.key, required this.projectId, required this.projectTitle});
 
   @override
   State<Math> createState() => _MathState();
@@ -28,8 +32,18 @@ class _MathState extends State<Math> {
                     spacing: 8,
                     children: [
                       OutlinedButton(
-                        // TODO: go to home
-                        onPressed: () {},
+                        onPressed: () {
+                          // back to dashboard
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => Dashboard(
+                                projectId: widget.projectId,
+                                projectTitle: widget.projectTitle,
+                              ),
+                            ),
+                          );
+                        },
                         child: Icon(FontAwesomeIcons.arrowLeft),
                       ),
                       Text(
@@ -41,6 +55,7 @@ class _MathState extends State<Math> {
                           showDialog(
                             context: context,
                             builder: (BuildContext context) {
+                              // show info about the page
                               return AlertDialog(
                                 title: const Text('Math Section'),
                                 content: const Text(
@@ -78,11 +93,12 @@ class _MathState extends State<Math> {
                     spacing: 10,
                     children: [
                       OutlinedButton(
+                        // TODO: add math pair
                         onPressed: () {},
                         child: Icon(FontAwesomeIcons.plus, size: 14),
                       ),
                       OutlinedButton(
-                        // TODO: Apply the graph that we need to be served
+                        // TODO: Apply the math pair
                         onPressed: () {},
                         child: Text(
                           'APPLY',

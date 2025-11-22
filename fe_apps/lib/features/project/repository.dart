@@ -1,5 +1,3 @@
-// ignore_for_file: unnecessary_brace_in_string_interps
-
 import 'dart:convert';
 import 'dart:math';
 
@@ -7,6 +5,8 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import 'package:logger/logger.dart';
+
+import 'package:fe_apps/features/project/model.dart';
 
 class ProjectRepository {
   final Random _random = Random();
@@ -17,7 +17,8 @@ class ProjectRepository {
 
   var logger = Logger();
 
-  Future<List> getProjectList(bool debug) async {
+  // fetch list of projects
+  Future<List<Project>> getProjectList(bool debug) async {
     if (debug) {
       try {
         // Randomly pick one of the JSON files
@@ -27,10 +28,7 @@ class ProjectRepository {
         logger.d('Loading mock data from: $filePath');
 
         // Use rootBundle for assets
-        List<List<dynamic>> projects = await _parseJsonFromAssets(
-          filePath,
-          logger,
-        );
+        List<Project> projects = await _parseJsonFromAssets(filePath, logger);
         logger.d('Loaded ${projects.length} projects from $filePath');
         return projects;
       } catch (e) {
@@ -61,7 +59,7 @@ class ProjectRepository {
           logger.d('Loading data from API');
           String responseBody = res.body;
 
-          List<List<dynamic>> projects = await _parseJsonFromString(
+          List<Project> projects = await _parseJsonFromString(
             responseBody,
             logger,
           );
@@ -75,6 +73,7 @@ class ProjectRepository {
     }
   }
 
+  // create new project
   Future<bool> createNewProject(String projectName, String circuit) async {
     try {
       String endpoint = 'api/v1/need/save_project';
@@ -130,6 +129,7 @@ class ProjectRepository {
     }
   }
 
+  // delete a project
   Future<bool> deleteProject(String projectId) async {
     try {
       String endpoint = 'api/v1/need/delete_project/${projectId}';
@@ -171,8 +171,68 @@ class ProjectRepository {
     }
   }
 
+  // rename a project
+  Future<bool> renameProject(
+    String projectId,
+    String newProjectTitle,
+    String newCircuitName,
+  ) async {
+    try {
+      final String endpoint = 'api/v1/need/update_project';
+
+      final headers = {'content-type': 'application/json'};
+
+      final data =
+          // ignore: lines_longer_than_80_chars
+          '{\n  "id": "$projectId",\n  "new_name": "$newProjectTitle",\n  "circuit": "$newCircuitName"\n}';
+
+      // http put
+      http.Response res;
+      if (useCors == 'TRUE') {
+        res = await http.put(
+          Uri.parse(corsProxyUrl + apiUrl + endpoint),
+          headers: headers,
+          body: data,
+        );
+      } else if (useCors == 'FALSE') {
+        res = await http.put(
+          Uri.parse(apiUrl + endpoint),
+          headers: headers,
+          body: data,
+        );
+      } else {
+        throw Exception('USE_CORS is not set in .env file');
+      }
+
+      // gets error if not 200
+      final status = res.statusCode;
+      final String responseBody;
+      if (status != 200) {
+        logger.e('http.get error: statusCode= $status');
+        throw Exception('http.get error: statusCode= $status');
+      } else {
+        logger.d('Loading data from API');
+        responseBody = res.body;
+      }
+
+      // parse response body
+      final success = json.decode(responseBody)['success'];
+      if (success == false) {
+        String message = json.decode(responseBody)['message'];
+        logger.e('Project failed to be renamed');
+        throw Exception(message);
+      } else {
+        logger.d('Project renamed successfully');
+        return true;
+      }
+    } catch (e) {
+      logger.e('Error renaming project: $e');
+      return false;
+    }
+  }
+
   // For loading from assets (file paths)
-  Future<List<List<dynamic>>> _parseJsonFromAssets(
+  Future<List<Project>> _parseJsonFromAssets(
     String filePath,
     Logger logger,
   ) async {
@@ -186,7 +246,7 @@ class ProjectRepository {
   }
 
   // For parsing API response (JSON string)
-  Future<List<List<dynamic>>> _parseJsonFromString(
+  Future<List<Project>> _parseJsonFromString(
     String jsonString,
     Logger logger,
   ) async {
@@ -199,22 +259,19 @@ class ProjectRepository {
   }
 
   // Common JSON parsing logic
-  List<List<dynamic>> _parseProjectListData(String jsonString, Logger logger) {
+  List<Project> _parseProjectListData(String jsonString, Logger logger) {
     final jsonData = json.decode(jsonString) as Map<String, dynamic>;
     final dataList = jsonData['data'] as List;
 
-    List<List<dynamic>> projects = dataList.map<List<dynamic>>((item) {
-      return [
-        item['id'] as String,
-        item['project_name'] as String,
-        item['circuit'] as String,
-      ];
+    List<Project> projects = dataList.map<Project>((item) {
+      return Project.fromJson(item);
     }).toList();
 
     for (var project in projects) {
-      logger.d('ID: ${project[0]}, Name: ${project[1]}');
+      logger.d('ID: ${project.id}, Name: ${project.name}');
     }
 
     return projects;
   }
 }
+

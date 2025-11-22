@@ -1,0 +1,24 @@
+meta {
+  name: upload with url
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{URL}}/api/v1/need/upload-url
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "id":"53f08784-3e15-4dbc-a2f1-aeba5bf28ac5",
+    "url1":"https://download1335.mediafire.com/zx0sv7ah1xbgoRmbEdplGBRthIf4Dv8X20TdXyGIviSsq882zp2jcxxaXN2kX_UomAzigBWvGlqmzmG12hh2jPz2MfUOwyfj4ojPsxWNHubjK6GmbXjNlhSwD4WXev_P-bDPzqxZkxKrulONzChDq8TIqji4WsCS8G4-mU41HaFu38c/fjz3zitfljc5wsv/example_data.csv",
+    "url2":"https://download948.mediafire.com/mdxe1almgolgm1WZ8u-OLM7bLbvH6m4jYK2JY91-vs11enb3Zn8embvb7mpV7jomvKrIc5TnquStPrwDkCisn1el127w51OsCJc30J5wK-Kja7qdJhkXvYMiWKJypXAfPPK-9klqg7bOWAIUP6z7QtD0bgcgTUoP5GJPatad5WOJf3k/66eim8ydhzu5x0j/26_Weather_Race+1_Anonymized.CSV"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
