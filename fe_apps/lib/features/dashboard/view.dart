@@ -31,6 +31,7 @@ class _DashboardState extends State<Dashboard> {
     return Scaffold(
       body: Row(
         children: [
+          // TODO: Extract bars into smaller pieces
           // side bar
           Container(
             height: double.infinity,
@@ -93,8 +94,52 @@ class _DashboardState extends State<Dashboard> {
                               ),
                               SizedBox(height: 15),
                               ElevatedButton(
-                                onPressed: () {},
                                 child: Text('Upload Dataset'),
+                                onPressed: () {
+                                  // TODO: Extract later
+
+                                  final TextEditingController
+                                  urlUploadController = TextEditingController();
+
+                                  showDialog(
+                                    context: context,
+                                    builder: (BuildContext context) {
+                                      return AlertDialog(
+                                        title: Text('Upload Dataset'),
+                                        content: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            TextField(
+                                              controller: urlUploadController,
+                                              decoration: const InputDecoration(
+                                                hintText:
+                                                    'Enter Telemetry Data URL',
+                                                border: OutlineInputBorder(),
+                                              ),
+                                              autofocus: true,
+                                            ),
+                                            const SizedBox(height: 20),
+                                            Text('File Upload Coming Soon...'),
+                                          ],
+                                        ),
+                                        actions: [
+                                          TextButton(
+                                            child: Text('Cancel'),
+                                            onPressed: () {
+                                              Navigator.pop(context);
+                                            },
+                                          ),
+                                          OutlinedButton(
+                                            child: Text('Upload'),
+                                            onPressed: () {
+                                              // upload
+                                            },
+                                          ),
+                                        ],
+                                      );
+                                    },
+                                  );
+                                },
                               ),
                             ],
                           ),
@@ -269,6 +314,22 @@ class _DashboardState extends State<Dashboard> {
                             ),
                           ),
                         ),
+                        child: Icon(FontAwesomeIcons.arrowRotateRight),
+                        onPressed: () {
+                          // refresh graph list
+                        },
+                      ),
+
+                      Spacer(),
+
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadiusGeometry.all(
+                              Radius.circular(5),
+                            ),
+                          ),
+                        ),
                         child: Icon(FontAwesomeIcons.filter),
                         onPressed: () {
                           // go to graph filter
@@ -283,18 +344,6 @@ class _DashboardState extends State<Dashboard> {
                             ),
                           );
                         },
-                      ),
-                      Spacer(),
-                      ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadiusGeometry.all(
-                              Radius.circular(5),
-                            ),
-                          ),
-                        ),
-                        child: Icon(FontAwesomeIcons.floppyDisk),
-                        onPressed: () {},
                       ),
                     ],
                   ),
